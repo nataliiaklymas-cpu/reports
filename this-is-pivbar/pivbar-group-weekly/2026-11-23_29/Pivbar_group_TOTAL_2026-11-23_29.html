@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Pivbar group · Мережа тотал · Bolt Food · 23–29 лист 2026</title>
+<style>
+:root{--color-content-action-primary:#2A9C64;--color-content-tertiary:#5F6563;--color-border-separator:#DEE2E1;--color-layer-floor-1:#FFFFFF;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#F8F9FA;color:#1A1A1A;line-height:1.6;max-width:1100px;margin:0 auto;padding:0 0 40px;}
+.hero{color:white;padding:36px 36px 28px;position:relative;overflow:hidden;}
+.hero::before{content:"";position:absolute;top:-60px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(255,255,255,.1) 0%,transparent 70%);border-radius:50%;}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;padding:4px 12px;border-radius:4px;margin-bottom:12px;}
+.hero h1{font-size:26px;font-weight:800;line-height:1.2;margin-bottom:6px;}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:18px;}
+.kpis{display:flex;gap:20px;flex-wrap:wrap;}
+.kpi{font-size:12px;color:rgba(255,255,255,.4);}
+.kpi strong{display:block;font-size:22px;font-weight:700;color:white;margin-bottom:1px;}
+.wrap{padding:0 26px;}
+.sec{padding:28px 0 0;}
+.sec-t{font-size:17px;font-weight:700;margin-bottom:4px;}
+.sec-s{font-size:12px;color:#6B7280;margin-bottom:14px;}
+.hr{height:1px;background:#E8E8E8;margin:0 0 16px;}
+.card{background:white;border-radius:11px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);}
+.cl{font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.8px;margin-bottom:3px;}
+.cv{font-size:23px;font-weight:800;margin-bottom:2px;}
+.cd{font-size:11px;color:#9CA3AF;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.g6{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;}
+@media(max-width:900px){.g4,.g6{grid-template-columns:repeat(2,1fr);}}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{background:#F8F9FA;padding:8px 11px;text-align:left;font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #E8E8E8;}
+td{padding:8px 11px;border-bottom:1px solid #F3F4F6;vertical-align:middle;}
+tr:hover td{background:#FAFAFA;}
+.num{text-align:right;}
+.b{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;}
+.bg{background:rgba(52,209,134,.15);color:#16a057;}
+.bo{background:rgba(245,158,11,.15);color:#b46309;}
+.br{background:rgba(239,68,68,.15);color:#dc2626;}
+.pb{height:5px;background:#E8E8E8;border-radius:3px;overflow:hidden;margin-top:3px;}
+.pf{height:100%;border-radius:3px;}
+.dish-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.footer{background:#0d2a1a;color:rgba(255,255,255,.3);text-align:center;padding:16px;font-size:11px;margin-top:28px;}
+a.loclink{color:inherit;text-decoration:none;font-weight:600;}
+a.loclink:hover{text-decoration:underline;}
+.rv{background:white;border-radius:8px;padding:10px;box-shadow:0 1px 4px rgba(0,0,0,.05);margin-bottom:6px;}
+.rv.neg{border-left:3px solid #EF4444;}
+.rv.pos{border-left:3px solid #2AAF6D;}
+.rv.mid{border-left:3px solid #5F6563;}
+.rv-s{font-size:11px;margin-bottom:2px;}
+.rv-t{font-size:11px;color:#374151;line-height:1.5;}
+.rv-a{font-size:10px;color:#6B7280;margin-top:6px;}
+.rv-loc{margin-bottom:14px;}
+.rv-loc-t{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.rv-loc-n{font-size:10px;font-weight:700;color:#6B7280;background:#F3F4F6;border-radius:999px;padding:2px 8px;}
+.trend-chart{background:var(--color-layer-floor-1);border-radius:16px;padding:14px 14px 8px;overflow:hidden;}
+.trend-chart svg{display:block;width:100%;height:auto;min-height:220px;}
+.trend-legend{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 8px;font-size:11px;color:var(--color-content-tertiary);}
+.trend-key{display:inline-flex;align-items:center;gap:6px;}
+.trend-line{width:22px;height:3px;border-radius:600rem;background:var(--color-content-action-primary);}
+.trend-line.prev{height:0;border-top:2px dashed var(--color-content-tertiary);background:none;}
+.funnel{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.fstep{background:#F8F9FA;border-radius:10px;padding:12px 14px;text-align:center;flex:1;min-width:110px;}
+.fstep .fv{font-size:20px;font-weight:800;line-height:1.1;}
+.fstep .fl{font-size:10px;color:#9CA3AF;text-transform:uppercase;letter-spacing:.4px;margin-top:4px;}
+.farw{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#9CA3AF;font-size:12px;min-width:52px;}
+.farw b{color:#1A1A1A;font-size:12px;font-weight:800;}
+.loss{background:#FFF8F1;border-left:3px solid #F59E0B;border-radius:10px;padding:14px 16px;margin-top:10px;}
+.loss.ok{background:#F0FFF8;border-left-color:#34D186;}
+.loss ul{margin:6px 0 0 18px;}
+.loss li{font-size:13px;color:#374151;margin:0 0 5px;}
+</style></head><body>
+
+<div class="hero" style="background:linear-gradient(135deg,#0d2a1a 0%,#1a4d32 100%);">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+    <div style="background:rgba(52,209,134,.15);border:1px solid rgba(52,209,134,.25);border-radius:6px;padding:5px 11px;font-size:11px;font-weight:700;color:#2AAF6D;">⚡ Bolt Food Ukraine</div>
+    <div style="font-size:13px;color:rgba(255,255,255,.2);">×</div>
+    <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:5px 11px;font-size:11px;font-weight:700;color:#E8A200;"> Pivbar group</div>
+    <span style="margin-left:auto;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);border-radius:4px;padding:3px 9px;font-size:10px;font-weight:700;color:#F59E0B;">ЗВЕДЕНИЙ ЗВІТ · МЕРЕЖА</span>
+  </div>
+  <div class="badge" style="background:#E8A200;color:#1A1A1A;">23–29 листопада 2026</div>
+  <h1>Pivbar group — тотал мережі, 13 локацій</h1>
+  <p class="hero-sub">Активних локацій: 11/13 · 23–29 листопада 2026</p>
+  <div class="kpis">
+    <div class="kpi"><strong>184</strong>Доставлено <span style="color:#34D186;font-size:10px;font-weight:700;">▲12.2%</span></div>
+    <div class="kpi"><strong>196 134&nbsp;₴</strong>Виручка <span style="color:#34D186;font-size:10px;font-weight:700;">▲9.5%</span></div>
+    <div class="kpi"><strong>1 066&nbsp;₴</strong>AOV</div>
+    <div class="kpi"><strong style="color:#F59E0B;">4.61 ★</strong>Сер. рейтинг</div>
+    <div class="kpi"><strong>52</strong>Нових клієнтів <span style="color:#34D186;font-size:10px;font-weight:700;">▲13.0%</span></div>
+    <div class="kpi"><strong>171</strong>Активні користувачі <span style="color:#34D186;font-size:10px;font-weight:700;">▲13.2%</span></div>
+  </div>
+</div>
+<div class="wrap">
+
+<div class="sec">
+  <div class="sec-t">📊 Мережа тотал — ключові показники, 23–29 листопада 2026</div>
+  <div class="sec-s">Порівняння з попереднім тижнем: 16–22 лист</div><div class="hr"></div>
+  <div class="g6" style="margin-bottom:14px;">
+    <div class="card"><div class="cl">Доставлено</div><div class="cv" style="color:#E8A200;">184</div><div class="cd"><span style="color:#34D186;font-size:10px;font-weight:700;">▲12.2%</span> vs пр. тиж.</div></div>
+    <div class="card"><div class="cl">Виручка ₴</div><div class="cv">196 134</div><div class="cd"><span style="color:#34D186;font-size:10px;font-weight:700;">▲9.5%</span></div></div>
+    <div class="card"><div class="cl">AOV ₴</div><div class="cv">1 066</div></div>
+    <div class="card"><div class="cl">Bolt промо ₴</div><div class="cv" style="color:#2AAF6D;">20 790</div></div>
+    <div class="card"><div class="cl">Партнер промо ₴</div><div class="cv" style="color:#F59E0B;">5 236</div></div>
+    <div class="card"><div class="cl">Промо разом ₴</div><div class="cv">26 026</div></div>
+  </div>
+  <div class="g6">
+    <div class="card"><div class="cl">Bolt+ замовл.</div><div class="cv" style="color:#34D186;">46</div><div class="cd">25%</div></div>
+    <div class="card"><div class="cl">Промо замовл.</div><div class="cv">168</div><div class="cd">91%</div></div>
+    <div class="card"><div class="cl">Нових клієнтів</div><div class="cv" style="color:#7C3AED;">52</div><div class="cd"><span style="color:#34D186;font-size:10px;font-weight:700;">▲13.0%</span> vs пр. тиж.</div></div>
+    <div class="card"><div class="cl">Скасовано</div><div class="cv" style="color:#EF4444;">5</div></div>
+    <div class="card"><div class="cl">Bad orders</div><div class="cv" style="color:#EF4444;">2</div></div>
+    <div class="card"><div class="cl">Сер. доступність</div><div class="cv" style="color:#34D186;">100.0%</div></div>
+  </div>
+  
+  <div class="g4" style="margin-top:14px;">
+    <div class="card"><div class="cl">Унікальних клієнтів</div><div class="cv">171</div></div>
+    <div class="card"><div class="cl">Повторних клієнтів</div><div class="cv" style="color:#1565C0;">119</div></div>
+    <div class="card"><div class="cl">Конверсія показ → замовлення</div><div class="cv">0.6%</div></div>
+    <div class="card"><div class="cl">Покази</div><div class="cv">30 157</div></div>
+  </div>
+  
+  <div class="g4" style="margin-top:14px;">
+    <div class="card" style="border-left:3px solid #2A9C64;"><div class="cl">Витрати на платне просування</div>
+      <div class="cv" style="color:#2A9C64;">7 210</div>
+      <div class="cd">Sponsored Listing</div></div>
+    <div class="card"><div class="cl">Кліки</div><div class="cv">1 160</div></div>
+    <div class="card"><div class="cl">Атриб. замовлення</div><div class="cv">100</div></div>
+    <div class="card"><div class="cl">Sponsored Listing</div><div class="cv">11</div>
+      <div class="cd">активних локацій</div></div>
+  </div>
+  <div style="font-size:11px;color:#9CA3AF;margin-top:8px;">Витрата = ставка за день × кількість днів, коли оголошення було активне цього тижня. Показуємо лише якщо SL був.</div>
+  <div style="font-size:11px;color:#9CA3AF;margin-top:12px;">Промо-витрати: знижки та доставку фінансують Bolt і партнер окремо, «разом» — сума обох</div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">📈 WoW порівняння</div>
+  <div class="sec-s">Нові клієнти, конверсія показ → замовлення, рейтинг і активні користувачі vs попередній тиждень</div><div class="hr"></div>
+  <div class="g4">
+    <div class="card"><div class="cl">Нових клієнтів</div>
+      <div class="cv" style="color:#7C3AED;">46 → 52</div>
+      <div class="cd"><span style="color:#34D186;font-size:10px;font-weight:700;">▲13.0%</span> vs пр. тиж.</div></div>
+    <div class="card"><div class="cl">Конверсія показ → замовлення</div>
+      <div class="cv">0.7% → 0.6%</div>
+      <div class="cd"><span style="color:#9CA3AF;font-size:10px;font-weight:700;">0 п.п.</span> vs пр. тиж.</div></div>
+    <div class="card"><div class="cl">Сер. рейтинг</div>
+      <div class="cv">4.56 ★ → 4.61 ★</div>
+      <div class="cd"><span style="color:#34D186;font-size:10px;font-weight:700;">▲0.05</span> vs пр. тиж.</div></div>
+    <div class="card"><div class="cl">Активні користувачі</div>
+      <div class="cv">151 → 171</div>
+      <div class="cd"><span style="color:#34D186;font-size:10px;font-weight:700;">▲13.2%</span> vs пр. тиж.</div></div>
+  </div>
+</div>
+
+
+<div class="sec">
+  <div class="sec-t">Текстові відгуки</div>
+  <div class="sec-s">Усі коментарі клієнтів за тиждень, з назвою точки</div><div class="hr"></div>
+  <div style="font-size:12px;color:#9CA3AF;">Текстових відгуків немає</div>
+</div>
+
+
+<div class="sec">
+  <div class="sec-t">Воронка: де втрачаємо продажі</div>
+  <div class="sec-s">Сесії в додатку: покази в стрічці → відкриття картки → додавання в кошик → оформлення. Це не «скільки привезли», а на якому кроці клієнт відвалюється.</div><div class="hr"></div>
+  <div class="funnel"><div class="fstep"><div class="fv">30 157</div><div class="fl">Покази</div></div><div class="farw"><b>7.3%</b><span>від попереднього кроку</span></div><div class="fstep"><div class="fv">2 205</div><div class="fl">Відкриття картки</div></div><div class="farw"><b>12.2%</b><span>від попереднього кроку</span></div><div class="fstep"><div class="fv">269</div><div class="fl">Додано в кошик</div></div><div class="farw"><b>69.1%</b><span>від попереднього кроку</span></div><div class="fstep"><div class="fv">186</div><div class="fl">Оформлено</div></div></div>
+  <div class="loss"><div style="font-size:13px;font-weight:700;margin-bottom:4px;">Де мережа втрачає продажі</div><div style="font-size:12px;color:#6B7280;margin-bottom:6px;">Локації з найнижчою конверсією показ → замовлення. Відкрийте звіт точки, щоб побачити крок.</div><ul><li><a class="loclink" href="This_is_Pivbar_пл_Контрактова_2026-11-23_29.html">пл. Контрактова</a> — Конверсія 0.1% · меню → кошик</li><li><a class="loclink" href="This_is_Pivbar_вул_Лісківська_2026-11-23_29.html">вул. Лісківська</a> — Конверсія 0.1% · кошик → замовлення</li><li><a class="loclink" href="This_is_Pivbar_вул_Тростянецька_2026-11-23_29.html">вул. Тростянецька</a> — Конверсія 0.2% · меню → кошик</li><li><a class="loclink" href="This_is_Pivbar_бул_Лесі_Українки_2026-11-23_29.html">бул. Лесі Українки</a> — Конверсія 0.2% · меню → кошик</li><li><a class="loclink" href="This_is_Pivbar_вул_Левка_Лук_яненка_2026-11-23_29.html">вул. Левка Лук'яненка</a> — Конверсія 0.2% · меню → кошик</li></ul></div>
+  <div style="font-size:11px;color:#9CA3AF;margin-top:8px;">Воронка в сесіях користувача, тому «оформлено» може трохи відрізнятись від «доставлено».</div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">📅 Денна динаміка мережі — 23–29 лист</div>
+  <div class="sec-s">Сума доставлених замовлень по всіх локаціях, по днях</div><div class="hr"></div>
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;"><div style="text-align:center;background:white;border-radius:8px;padding:8px 4px;border-top:3px solid #E8A200;box-shadow:0 1px 4px rgba(0,0,0,.05);"><div style="font-size:9px;color:#9CA3AF;margin-bottom:2px;">Пн<br>23.11</div><div style="font-size:16px;font-weight:800;color:#E8A200;">13</div><div class="pb"><div class="pf" style="width:39%;background:#E8A200;"></div></div></div><div style="text-align:center;background:white;border-radius:8px;padding:8px 4px;border-top:3px solid #E8A200;box-shadow:0 1px 4px rgba(0,0,0,.05);"><div style="font-size:9px;color:#9CA3AF;margin-bottom:2px;">Вт<br>24.11</div><div style="font-size:16px;font-weight:800;color:#E8A200;">31</div><div class="pb"><div class="pf" style="width:93%;background:#E8A200;"></div></div></div><div style="text-align:center;background:white;border-radius:8px;padding:8px 4px;border-top:3px solid #E8A200;box-shadow:0 1px 4px rgba(0,0,0,.05);"><div style="font-size:9px;color:#9CA3AF;margin-bottom:2px;">Ср<br>25.11</div><div style="font-size:16px;font-weight:800;color:#E8A200;">27</div><div class="pb"><div class="pf" style="width:81%;background:#E8A200;"></div></div></div><div style="text-align:center;background:white;border-radius:8px;padding:8px 4px;border-top:3px solid #E8A200;box-shadow:0 1px 4px rgba(0,0,0,.05);"><div style="font-size:9px;color:#9CA3AF;margin-bottom:2px;">Чт<br>26.11</div><div style="font-size:16px;font-weight:800;color:#E8A200;">24</div><div class="pb"><div class="pf" style="width:72%;background:#E8A200;"></div></div></div><div style="text-align:center;background:white;border-radius:8px;padding:8px 4px;border-top:3px solid #E8A200;box-shadow:0 1px 4px rgba(0,0,0,.05);"><div style="font-size:9px;color:#9CA3AF;margin-bottom:2px;">Пт<br>27.11</div><div style="font-size:16px;font-weight:800;color:#E8A200;">30</div><div class="pb"><div class="pf" style="width:90%;background:#E8A200;"></div></div></div><div style="text-align:center;background:white;border-radius:8px;padding:8px 4px;border-top:3px solid #E8A200;box-shadow:0 1px 4px rgba(0,0,0,.05);"><div style="font-size:9px;color:#9CA3AF;margin-bottom:2px;">Сб<br>28.11</div><div style="font-size:16px;font-weight:800;color:#E8A200;">33</div><div class="pb"><div class="pf" style="width:100%;background:#E8A200;"></div></div></div><div style="text-align:center;background:white;border-radius:8px;padding:8px 4px;border-top:3px solid #E8A200;box-shadow:0 1px 4px rgba(0,0,0,.05);"><div style="font-size:9px;color:#9CA3AF;margin-bottom:2px;">Нд<br>29.11</div><div style="font-size:16px;font-weight:800;color:#E8A200;">26</div><div class="pb"><div class="pf" style="width:78%;background:#E8A200;"></div></div></div></div>
+</div>
+
+
+
+<div class="sec">
+  <div class="sec-t">📍 Локації мережі — 23–29 листопада 2026</div>
+  <div class="sec-s">Клікніть на назву локації, щоб відкрити її детальний тижневий звіт</div><div class="hr"></div>
+  <div style="overflow-x:auto;">
+  <table><thead><tr>
+    <th>Локація</th><th class="num">Доставлено</th><th class="num">Виручка ₴</th>
+    <th class="num">Рейтинг</th><th class="num">Промо ₴</th>
+    <th class="num">Нових клієнтів</th><th class="num">Активні користувачі</th>
+    <th class="num">Bolt+</th><th class="num">Доступність</th>
+    <th class="num">Конверсія</th><th>Вузьке місце</th><th class="num">Витрати на платне просування</th>
+  </tr></thead><tbody>
+    <tr><td><a class="loclink" href="NUNU_Ярославів_Вал_2026-11-23_29.html">Ярославів Вал</a><br><span style="font-size:10px;color:#9CA3AF;">ID 93116 · Київ</span></td><td class="num"><strong>73</strong> <span style="color:#EF4444;font-size:10px;font-weight:700;">▼13.1%</span></td><td class="num">74 387&nbsp;₴</td><td class="num"><span style="color:#34D186;font-weight:700;">5.00&nbsp;★</span></td><td class="num">10 075&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 7 746 · партнер 2 329</span></td><td class="num">12 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼53.8%</span></td><td class="num">65 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼14.5%</span></td><td class="num">20</td><td class="num">100.0%</td><td class="num">1.3% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.5 п.п.</span></td><td>меню → кошик</td><td class="num">646&nbsp;₴</td></tr><tr><td><a class="loclink" href="NUNU_Костянтинівська_2026-11-23_29.html">Костянтинівська</a><br><span style="font-size:10px;color:#9CA3AF;">ID 118105 · Київ</span></td><td class="num"><strong>56</strong> <span style="color:#34D186;font-size:10px;font-weight:700;">▲55.6%</span></td><td class="num">56 331&nbsp;₴</td><td class="num"><span style="color:#34D186;font-weight:700;">4.73&nbsp;★</span></td><td class="num">8 038&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 6 207 · партнер 1 831</span></td><td class="num">20 <span style="color:#34D186;font-size:10px;font-weight:700;">▲185.7%</span></td><td class="num">55 <span style="color:#34D186;font-size:10px;font-weight:700;">▲61.8%</span></td><td class="num">13</td><td class="num">100.0%</td><td class="num">1.1% <span style="color:#34D186;font-size:10px;font-weight:700;">▲0.2 п.п.</span></td><td>меню → кошик</td><td class="num">660&nbsp;₴</td></tr><tr><td><a class="loclink" href="NUNU_Княжий_Затон_2026-11-23_29.html">Княжий Затон</a><br><span style="font-size:10px;color:#9CA3AF;">ID 82751 · Київ</span></td><td class="num"><strong>20</strong> <span style="color:#34D186;font-size:10px;font-weight:700;">▲185.7%</span></td><td class="num">20 014&nbsp;₴</td><td class="num"><span style="color:#34D186;font-weight:700;">5.00&nbsp;★</span></td><td class="num">3 322&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 3 034 · партнер 288</span></td><td class="num">5 <span style="color:#34D186;font-size:10px;font-weight:700;">▲400.0%</span></td><td class="num">17 <span style="color:#34D186;font-size:10px;font-weight:700;">▲183.3%</span></td><td class="num">8</td><td class="num">100.0%</td><td class="num">0.6% <span style="color:#34D186;font-size:10px;font-weight:700;">▲0.4 п.п.</span></td><td>меню → кошик</td><td class="num">659&nbsp;₴</td></tr><tr><td><a class="loclink" href="NUNU_Оболонь_стрітфуд_2026-11-23_29.html">Оболонь стрітфуд</a><br><span style="font-size:10px;color:#9CA3AF;">ID 122169 · Київ</span></td><td class="num"><strong>10</strong> <span style="color:#34D186;font-size:10px;font-weight:700;">▲11.1%</span></td><td class="num">8 722&nbsp;₴</td><td class="num"><span style="color:#34D186;font-weight:700;">5.00&nbsp;★</span></td><td class="num">337&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 181 · партнер 156</span></td><td class="num">2 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼50.0%</span></td><td class="num">10 <span style="color:#34D186;font-size:10px;font-weight:700;">▲25.0%</span></td><td class="num">2</td><td class="num">100.0%</td><td class="num">0.5% <span style="color:#9CA3AF;font-size:10px;font-weight:700;">0 п.п.</span></td><td>меню → кошик</td><td class="num">660&nbsp;₴</td></tr><tr><td><a class="loclink" href="Теплий_вул_Лісківська_2026-11-23_29.html">вул. Лісківська</a><br><span style="font-size:10px;color:#9CA3AF;">ID 113217 · Київ</span></td><td class="num"><strong>6</strong> </td><td class="num">6 722&nbsp;₴</td><td class="num"><span style="color:#34D186;font-weight:700;">5.00&nbsp;★</span></td><td class="num">1 502&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 1 405 · партнер 97</span></td><td class="num">6 </td><td class="num">6 </td><td class="num">1</td><td class="num">100.0%</td><td class="num">0.3% <span style="color:#34D186;font-size:10px;font-weight:700;">▲0.3 п.п.</span></td><td>меню → кошик</td><td class="num">804&nbsp;₴</td></tr><tr><td><a class="loclink" href="NUNU_гамбургерна_Тростянецька_2026-11-23_29.html">гамбургерна Тростянецька</a><br><span style="font-size:10px;color:#9CA3AF;">ID 124032 · Київ</span></td><td class="num"><strong>5</strong> <span style="color:#EF4444;font-size:10px;font-weight:700;">▼37.5%</span></td><td class="num">3 627&nbsp;₴</td><td class="num"><span style="color:#34D186;font-weight:700;">5.00&nbsp;★</span></td><td class="num">284&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 142 · партнер 142</span></td><td class="num">3 <span style="color:#9CA3AF;font-size:10px;font-weight:700;">0%</span></td><td class="num">5 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼37.5%</span></td><td class="num">0</td><td class="num">100.0%</td><td class="num">0.2% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.1 п.п.</span></td><td>кошик → замовлення</td><td class="num">660&nbsp;₴</td></tr><tr><td><a class="loclink" href="This_is_Pivbar_бул_Лесі_Українки_2026-11-23_29.html">бул. Лесі Українки</a><br><span style="font-size:10px;color:#9CA3AF;">ID 98372 · Київ</span></td><td class="num"><strong>4</strong> <span style="color:#9CA3AF;font-size:10px;font-weight:700;">0%</span></td><td class="num">10 224&nbsp;₴</td><td class="num"><span style="color:#EF4444;font-weight:700;">1.00&nbsp;★</span></td><td class="num">334&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 272 · партнер 62</span></td><td class="num">1 <span style="color:#9CA3AF;font-size:10px;font-weight:700;">0%</span></td><td class="num">3 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼25.0%</span></td><td class="num">1</td><td class="num">99.6%</td><td class="num">0.2% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.1 п.п.</span></td><td>меню → кошик</td><td class="num">662&nbsp;₴</td></tr><tr><td><a class="loclink" href="This_is_Pivbar_вул_Левка_Лук_яненка_2026-11-23_29.html">вул. Левка Лук'яненка</a><br><span style="font-size:10px;color:#9CA3AF;">ID 98373 · Київ</span></td><td class="num"><strong>4</strong> <span style="color:#EF4444;font-size:10px;font-weight:700;">▼33.3%</span></td><td class="num">5 763&nbsp;₴</td><td class="num"><span style="color:#34D186;font-weight:700;">5.00&nbsp;★</span></td><td class="num">274&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 231 · партнер 43</span></td><td class="num">1 </td><td class="num">4 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼20.0%</span></td><td class="num">0</td><td class="num">100.0%</td><td class="num">0.2% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.4 п.п.</span></td><td>меню → кошик</td><td class="num">662&nbsp;₴</td></tr><tr><td><a class="loclink" href="This_is_Pivbar_вул_Тростянецька_2026-11-23_29.html">вул. Тростянецька</a><br><span style="font-size:10px;color:#9CA3AF;">ID 98368 · Київ</span></td><td class="num"><strong>3</strong> <span style="color:#EF4444;font-size:10px;font-weight:700;">▼40.0%</span></td><td class="num">5 360&nbsp;₴</td><td class="num"><span style="color:#34D186;font-weight:700;">5.00&nbsp;★</span></td><td class="num">815&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 704 · партнер 111</span></td><td class="num">1 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼50.0%</span></td><td class="num">3 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼40.0%</span></td><td class="num">0</td><td class="num">100.0%</td><td class="num">0.2% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.2 п.п.</span></td><td>меню → кошик</td><td class="num">660&nbsp;₴</td></tr><tr><td><a class="loclink" href="This_is_Pivbar_вул_Лісківська_2026-11-23_29.html">вул. Лісківська</a><br><span style="font-size:10px;color:#9CA3AF;">ID 98369 · Київ</span></td><td class="num"><strong>2</strong> <span style="color:#EF4444;font-size:10px;font-weight:700;">▼33.3%</span></td><td class="num">3 727&nbsp;₴</td><td class="num"><span style="color:#34D186;font-weight:700;">5.00&nbsp;★</span></td><td class="num">898&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 778 · партнер 120</span></td><td class="num">1 <span style="color:#9CA3AF;font-size:10px;font-weight:700;">0%</span></td><td class="num">2 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼33.3%</span></td><td class="num">0</td><td class="num">100.0%</td><td class="num">0.1% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.1 п.п.</span></td><td>кошик → замовлення</td><td class="num">643&nbsp;₴</td></tr><tr><td><a class="loclink" href="This_is_Pivbar_пл_Контрактова_2026-11-23_29.html">пл. Контрактова</a><br><span style="font-size:10px;color:#9CA3AF;">ID 98367 · Київ</span></td><td class="num"><strong>1</strong> <span style="color:#EF4444;font-size:10px;font-weight:700;">▼50.0%</span></td><td class="num">1 257&nbsp;₴</td><td class="num"><span style="color:#34D186;font-weight:700;">5.00&nbsp;★</span></td><td class="num">147&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 90 · партнер 57</span></td><td class="num">0 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼100.0%</span></td><td class="num">1 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼50.0%</span></td><td class="num">1</td><td class="num">100.0%</td><td class="num">0.1% <span style="color:#9CA3AF;font-size:10px;font-weight:700;">0 п.п.</span></td><td>меню → кошик</td><td class="num">494&nbsp;₴</td></tr><tr><td><a class="loclink" href="NUNU_гамбургерна_на_Оболоні_2026-11-23_29.html">гамбургерна на Оболоні</a><span class="b bo" style="margin-left:6px;">онбордінг</span><br><span style="font-size:10px;color:#9CA3AF;">ID 122167 · Київ</span></td><td class="num"><strong>0</strong> </td><td class="num">0&nbsp;₴</td><td class="num"><span style="color:#9CA3AF;font-weight:700;">—</span></td><td class="num">0&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 0 · партнер 0</span></td><td class="num">0 </td><td class="num">0 </td><td class="num">0</td><td class="num">—%</td><td class="num">— </td><td>доступність</td><td class="num">—</td></tr><tr><td><a class="loclink" href="Хвиля_Басейна_2026-11-23_29.html">Басейна</a><span class="b bo" style="margin-left:6px;">онбордінг</span><br><span style="font-size:10px;color:#9CA3AF;">ID 114063 · Київ</span></td><td class="num"><strong>0</strong> </td><td class="num">0&nbsp;₴</td><td class="num"><span style="color:#9CA3AF;font-weight:700;">—</span></td><td class="num">0&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 0 · партнер 0</span></td><td class="num">0 </td><td class="num">0 </td><td class="num">0</td><td class="num">—%</td><td class="num">— </td><td>доступність</td><td class="num">—</td></tr>
+  </tbody></table>
+  </div>
+</div>
+
+</div>
+<div class="footer">Bolt Food Ukraine × Pivbar group · Зведений звіт по мережі · 23–29 листопада 2026 · Конфіденційно</div>
+</body></html>

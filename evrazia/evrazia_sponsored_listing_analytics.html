@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Євразія × Bolt Food — Sponsored Listing аналітика</title>
+<style>
+:root{
+  --bg:#F8F9FA;--card:#fff;--green:#2AAF6D;--dark:#0d2a1a;--red:#EF4444;
+  --orange:#F59E0B;--blue:#3B82F6;--muted:#6B7280;--border:#E8E8E8;
+  --sh:0 2px 10px rgba(0,0,0,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      background:var(--bg);color:#1A1A1A;line-height:1.6;max-width:1100px;margin:0 auto;padding:28px;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0d1f0d 0%,#1a3d1a 60%,#0f2a0f 100%);
+       color:white;border-radius:16px;padding:36px;margin-bottom:24px;position:relative;overflow:hidden;}
+.hero::before{content:"📣";position:absolute;right:28px;bottom:16px;font-size:100px;opacity:.06;}
+.hero-top{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+.logo{display:flex;align-items:center;gap:7px;border-radius:7px;padding:6px 12px;font-size:12px;font-weight:700;}
+.logo-bolt{background:rgba(52,209,134,.12);border:1px solid rgba(52,209,134,.25);color:#34D186;}
+.logo-ev  {background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);color:#C9A84C;}
+.badge{display:inline-block;background:var(--green);color:#fff;font-size:10px;font-weight:700;
+        letter-spacing:1.2px;text-transform:uppercase;padding:3px 10px;border-radius:4px;margin-bottom:12px;}
+.hero h1{font-size:24px;font-weight:800;line-height:1.2;margin-bottom:6px;}
+.hero h1 span{color:#7ed77e;}
+.hero-sub{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:20px;}
+.hero-kpis{display:flex;gap:20px;flex-wrap:wrap;}
+.hkpi{font-size:11px;color:rgba(255,255,255,.4);}
+.hkpi strong{display:block;font-size:20px;font-weight:700;color:white;margin-bottom:1px;}
+
+/* SECTIONS */
+.sec{background:var(--card);border-radius:14px;padding:22px 24px;margin-bottom:20px;box-shadow:var(--sh);}
+.sec-t{font-size:16px;font-weight:700;margin-bottom:4px;}
+.sec-s{font-size:12px;color:var(--muted);margin-bottom:12px;}
+.hr{height:1px;background:var(--border);margin-bottom:14px;}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+@media(max-width:700px){.g2,.g3,.g4,.g5{grid-template-columns:1fr 1fr;}}
+
+/* CARDS */
+.card{background:#F8F9FA;border-radius:10px;padding:14px;}
+.card.green{background:rgba(42,175,109,.07);border:1px solid rgba(42,175,109,.2);}
+.card.orange{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);}
+.card.red{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.2);}
+.card.blue{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.2);}
+.cl{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px;}
+.cv{font-size:22px;font-weight:800;margin-bottom:2px;}
+.cd{font-size:11px;color:var(--muted);}
+
+/* COMPARE CARDS */
+.cmp-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.cmp-card{border-radius:12px;padding:18px;}
+.cmp-ads  {background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid var(--green);}
+.cmp-noads{background:#F8F9FA;border:1px solid var(--border);}
+.cmp-t{font-size:13px;font-weight:700;margin-bottom:12px;}
+.cmp-kpi{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.06);}
+.cmp-kpi:last-child{border-bottom:none;}
+.cmp-lbl{color:var(--muted);}
+.cmp-val{font-weight:700;}
+
+/* TABLE */
+.tscroll{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{background:#F8F9FA;padding:8px 10px;text-align:left;font-size:10px;font-weight:700;
+    color:var(--muted);text-transform:uppercase;border-bottom:2px solid var(--border);white-space:nowrap;}
+td{padding:8px 10px;border-bottom:1px solid #F3F4F6;vertical-align:middle;}
+tr:hover td{background:#FAFAFA;}
+.num{text-align:right;white-space:nowrap;}
+.b{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;}
+.bg{background:rgba(42,175,109,.15);color:#16a057;}
+.bo{background:rgba(245,158,11,.15);color:#b46309;}
+.br{background:rgba(239,68,68,.15);color:#dc2626;}
+.bb{background:rgba(59,130,246,.15);color:#1d4ed8;}
+
+/* GLOSSARY */
+.gl-sec{background:linear-gradient(135deg,#f0f4ff,#f8f9ff);border:1px solid #C7D7F4;border-radius:12px;padding:20px 24px;}
+.gl-sec .sec-t{color:#1e40af;}
+.gl-row{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #e0e8f8;font-size:12px;line-height:1.5;}
+.gl-row:last-child{border-bottom:none;}
+.gl-t{font-weight:700;color:#1e3a8a;min-width:185px;flex-shrink:0;}
+.gl-d{color:#374151;}
+
+/* FOOTER */
+.footer{text-align:center;font-size:11px;color:var(--muted);margin-top:24px;padding:16px 0;border-top:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-top">
+    <div class="logo logo-bolt">⚡ Bolt Food Ukraine</div>
+    <span style="color:rgba(255,255,255,.2);font-size:16px;">×</span>
+    <div class="logo logo-ev">🍱 Євразія</div>
+    <span style="margin-left:auto;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);border-radius:4px;padding:3px 10px;font-size:10px;font-weight:700;color:#F59E0B;">📣 SPONSORED LISTING АНАЛІТИКА</span>
+  </div>
+  <div class="badge">Кампанія 25 травня – 8 червня 2026</div>
+  <h1>Sponsored Listing — <span>вплив реклами на Євразію</span></h1>
+  <p class="hero-sub">5 локацій з рекламою · 16 локацій без реклами · Порівняльний аналіз 15+15 днів · Kyiv</p>
+  <div class="hero-kpis">
+    <div class="hkpi"><strong style="color:#7ed77e;">1539</strong>Замовлень (з рекл.)</div>
+    <div class="hkpi"><strong><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲45.2%</span></strong>Зростання замовлень</div>
+    <div class="hkpi"><strong>981</strong>Нових клієнтів (з рекл.)</div>
+    <div class="hkpi"><strong style="color:#fcd34d;">5 782 ₴</strong>Витрати на SL</div>
+    <div class="hkpi"><strong>21</strong>Локацій мережі</div>
+  </div>
+</div>
+
+<!-- OVERVIEW KPIs -->
+<div class="sec">
+  <div class="sec-t">📊 Загальне порівняння: 5 локацій З рекламою vs 16 БЕЗ реклами</div>
+  <div class="sec-s">Однаковий календарний відрізок — до реклами (10–24 трав.) і під час реклами (25 трав.–8 черв.)</div>
+  <div class="hr"></div>
+  <div class="cmp-wrap">
+    <div class="cmp-card cmp-ads">
+      <div class="cmp-t" style="color:var(--dark);">🎯 5 локацій — З Sponsored Listing</div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Замовлення ДО</span><span class="cmp-val">1,060</span></div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Замовлення ПІД ЧАС</span><span class="cmp-val" style="color:var(--green);">1,539 <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲45.2%</span></span></div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Нові клієнти ДО</span><span class="cmp-val">773</span></div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Нові клієнти ПІД ЧАС</span><span class="cmp-val" style="color:var(--green);">981 <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲26.9%</span></span></div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Частота (ДО)</span><span class="cmp-val">1.37×</span></div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Частота (ПІД ЧАС)</span><span class="cmp-val">1.28× <span style="color:#EF4444;font-size:12px;font-weight:700;">▼6.7%</span></span></div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Bolt+ частка (ДО)</span><span class="cmp-val">19.6%</span></div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Bolt+ частка (ПІД ЧАС)</span><span class="cmp-val">17.3% <span style="color:#EF4444;font-size:12px;font-weight:700;">▼11.8%</span></span></div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Виручка ДО</span><span class="cmp-val">919 526 ₴</span></div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Виручка ПІД ЧАС</span><span class="cmp-val" style="color:var(--green);">1 375 124 ₴ <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲49.5%</span></span></div>
+    </div>
+    <div class="cmp-card cmp-noads">
+      <div class="cmp-t" style="color:var(--muted);">📦 16 локацій — Без Sponsored Listing</div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Замовлення ДО</span><span class="cmp-val">3,981</span></div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Замовлення ПІД ЧАС</span><span class="cmp-val">3,712 <span style="color:#EF4444;font-size:12px;font-weight:700;">▼6.8%</span></span></div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Нові клієнти ДО</span><span class="cmp-val">2,829</span></div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Нові клієнти ПІД ЧАС</span><span class="cmp-val">1,808 <span style="color:#EF4444;font-size:12px;font-weight:700;">▼36.1%</span></span></div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Частота (ДО)</span><span class="cmp-val">1.41×</span></div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Частота (ПІД ЧАС)</span><span class="cmp-val">1.41× <span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈+0.5%</span></span></div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Bolt+ частка (ДО)</span><span class="cmp-val">23.0%</span></div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Bolt+ частка (ПІД ЧАС)</span><span class="cmp-val">24.0% <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲4.7%</span></span></div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Виручка ДО</span><span class="cmp-val">3 675 317 ₴</span></div>
+      <div class="cmp-kpi"><span class="cmp-lbl">Виручка ПІД ЧАС</span><span class="cmp-val">3 320 045 ₴ <span style="color:#EF4444;font-size:12px;font-weight:700;">▼9.7%</span></span></div>
+    </div>
+  </div>
+  <div style="background:rgba(42,175,109,.08);border:1px solid rgba(42,175,109,.2);border-radius:10px;padding:14px;font-size:12px;color:#374151;line-height:1.7;">
+    💡 <strong>Ключовий висновок:</strong> Локації з SL-рекламою показали зростання замовлень
+    <strong style="color:var(--green);"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲45.2%</span></strong> (+479 зам.),
+    тоді як локації без реклами змінились на
+    <strong><span style="color:#EF4444;font-size:12px;font-weight:700;">▼6.8%</span></strong>.
+    Різниця в динаміці свідчить про <strong>позитивний ефект Sponsored Listing</strong> на об'єм замовлень.
+  </div>
+</div>
+
+<!-- DAILY CHART -->
+<div class="sec">
+  <div class="sec-t">📅 Денна динаміка замовлень — 10 травня по 8 червня 2026</div>
+  <div class="sec-s">Вертикальна лінія — старт Sponsored Listing (25 травня). Зелений — локації з рекламою, сірий — без реклами.</div>
+  <div class="hr"></div>
+  <svg viewBox="0 0 1000 362" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Денна динаміка замовлень">
+  <rect x="0" y="0" width="1000" height="362" fill="white"/>
+  <line x1="44.00" y1="294.00" x2="984.00" y2="294.00" stroke="#F0F1F2" stroke-width="1"/><text x="36.00" y="298.00" font-size="11" fill="#9CA3AF" text-anchor="end" font-family="-apple-system,Segoe UI,Roboto,sans-serif">0</text><line x1="44.00" y1="214.57" x2="984.00" y2="214.57" stroke="#F0F1F2" stroke-width="1"/><text x="36.00" y="218.57" font-size="11" fill="#9CA3AF" text-anchor="end" font-family="-apple-system,Segoe UI,Roboto,sans-serif">100</text><line x1="44.00" y1="135.14" x2="984.00" y2="135.14" stroke="#F0F1F2" stroke-width="1"/><text x="36.00" y="139.14" font-size="11" fill="#9CA3AF" text-anchor="end" font-family="-apple-system,Segoe UI,Roboto,sans-serif">200</text><line x1="44.00" y1="55.71" x2="984.00" y2="55.71" stroke="#F0F1F2" stroke-width="1"/><text x="36.00" y="59.71" font-size="11" fill="#9CA3AF" text-anchor="end" font-family="-apple-system,Segoe UI,Roboto,sans-serif">300</text>
+  <path d="M 44.00,62.07 C 48.05,71.60 68.31,133.95 76.41,138.32 C 84.52,142.69 100.72,103.17 108.83,97.02 C 116.93,90.86 133.14,91.36 141.24,89.07 C 149.34,86.79 165.55,81.93 173.66,78.75 C 181.76,75.57 197.97,65.54 206.07,63.66 C 214.17,61.77 230.38,65.54 238.48,63.66 C 246.59,61.77 262.79,43.20 270.90,48.57 C 279.00,53.93 295.21,96.12 303.31,106.55 C 311.41,116.97 327.62,133.55 335.72,131.97 C 343.83,130.38 360.03,99.00 368.14,93.84 C 376.24,88.68 392.45,93.74 400.55,90.66 C 408.66,87.59 424.86,71.30 432.97,69.22 C 441.07,67.13 457.28,77.56 465.38,73.98 C 473.48,70.41 489.69,35.36 497.79,40.62 C 505.90,45.88 522.10,106.35 530.21,116.08 C 538.31,125.81 554.52,120.85 562.62,118.46 C 570.72,116.08 586.93,100.39 595.03,97.02 C 603.14,93.64 619.34,95.33 627.45,91.46 C 635.55,87.59 651.76,66.24 659.86,66.04 C 667.97,65.84 684.17,87.88 692.28,89.87 C 700.38,91.85 716.59,80.44 724.69,81.93 C 732.79,83.41 749.00,98.21 757.10,101.78 C 765.21,105.36 781.41,114.19 789.52,110.52 C 797.62,106.85 813.83,75.67 821.93,72.39 C 830.03,69.12 846.24,83.41 854.34,84.31 C 862.45,85.20 878.66,78.95 886.76,79.54 C 894.86,80.14 911.07,85.50 919.17,89.07 C 927.28,92.65 943.48,99.90 951.59,108.14 C 959.69,116.38 979.95,149.14 984.00,155.00 L 984.00,294.00 L 44.00,294.00 Z" fill="rgba(156,163,175,.06)" stroke="none"/>
+  <path d="M 44.00,62.07 C 48.05,71.60 68.31,133.95 76.41,138.32 C 84.52,142.69 100.72,103.17 108.83,97.02 C 116.93,90.86 133.14,91.36 141.24,89.07 C 149.34,86.79 165.55,81.93 173.66,78.75 C 181.76,75.57 197.97,65.54 206.07,63.66 C 214.17,61.77 230.38,65.54 238.48,63.66 C 246.59,61.77 262.79,43.20 270.90,48.57 C 279.00,53.93 295.21,96.12 303.31,106.55 C 311.41,116.97 327.62,133.55 335.72,131.97 C 343.83,130.38 360.03,99.00 368.14,93.84 C 376.24,88.68 392.45,93.74 400.55,90.66 C 408.66,87.59 424.86,71.30 432.97,69.22 C 441.07,67.13 457.28,77.56 465.38,73.98 C 473.48,70.41 489.69,35.36 497.79,40.62 C 505.90,45.88 522.10,106.35 530.21,116.08 C 538.31,125.81 554.52,120.85 562.62,118.46 C 570.72,116.08 586.93,100.39 595.03,97.02 C 603.14,93.64 619.34,95.33 627.45,91.46 C 635.55,87.59 651.76,66.24 659.86,66.04 C 667.97,65.84 684.17,87.88 692.28,89.87 C 700.38,91.85 716.59,80.44 724.69,81.93 C 732.79,83.41 749.00,98.21 757.10,101.78 C 765.21,105.36 781.41,114.19 789.52,110.52 C 797.62,106.85 813.83,75.67 821.93,72.39 C 830.03,69.12 846.24,83.41 854.34,84.31 C 862.45,85.20 878.66,78.95 886.76,79.54 C 894.86,80.14 911.07,85.50 919.17,89.07 C 927.28,92.65 943.48,99.90 951.59,108.14 C 959.69,116.38 979.95,149.14 984.00,155.00 " fill="none" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <path d="M 44.00,243.17 C 48.05,243.86 68.31,249.92 76.41,248.73 C 84.52,247.53 100.72,235.42 108.83,233.63 C 116.93,231.85 133.14,234.53 141.24,234.43 C 149.34,234.33 165.55,233.53 173.66,232.84 C 181.76,232.15 197.97,228.57 206.07,228.87 C 214.17,229.17 230.38,233.24 238.48,235.22 C 246.59,237.21 262.79,245.15 270.90,244.75 C 279.00,244.36 295.21,232.84 303.31,232.05 C 311.41,231.25 327.62,236.71 335.72,238.40 C 343.83,240.09 360.03,245.55 368.14,245.55 C 376.24,245.55 392.45,239.29 400.55,238.40 C 408.66,237.51 424.86,239.59 432.97,238.40 C 441.07,237.21 457.28,228.07 465.38,228.87 C 473.48,229.66 489.69,245.95 497.79,244.75 C 505.90,243.56 522.10,222.61 530.21,219.34 C 538.31,216.06 554.52,220.73 562.62,218.54 C 570.72,216.36 586.93,203.05 595.03,201.86 C 603.14,200.67 619.34,208.52 627.45,209.01 C 635.55,209.51 651.76,204.34 659.86,205.83 C 667.97,207.32 684.17,219.73 692.28,220.93 C 700.38,222.12 716.59,217.05 724.69,215.37 C 732.79,213.68 749.00,210.00 757.10,207.42 C 765.21,204.84 781.41,194.91 789.52,194.71 C 797.62,194.52 813.83,203.15 821.93,205.83 C 830.03,208.51 846.24,217.45 854.34,216.16 C 862.45,214.87 878.66,195.31 886.76,195.51 C 894.86,195.71 911.07,212.88 919.17,217.75 C 927.28,222.61 943.48,233.53 951.59,234.43 C 959.69,235.32 979.95,226.09 984.00,224.90 L 984.00,294.00 L 44.00,294.00 Z" fill="rgba(42,175,109,.10)" stroke="none"/>
+  <path d="M 44.00,243.17 C 48.05,243.86 68.31,249.92 76.41,248.73 C 84.52,247.53 100.72,235.42 108.83,233.63 C 116.93,231.85 133.14,234.53 141.24,234.43 C 149.34,234.33 165.55,233.53 173.66,232.84 C 181.76,232.15 197.97,228.57 206.07,228.87 C 214.17,229.17 230.38,233.24 238.48,235.22 C 246.59,237.21 262.79,245.15 270.90,244.75 C 279.00,244.36 295.21,232.84 303.31,232.05 C 311.41,231.25 327.62,236.71 335.72,238.40 C 343.83,240.09 360.03,245.55 368.14,245.55 C 376.24,245.55 392.45,239.29 400.55,238.40 C 408.66,237.51 424.86,239.59 432.97,238.40 C 441.07,237.21 457.28,228.07 465.38,228.87 C 473.48,229.66 489.69,245.95 497.79,244.75 C 505.90,243.56 522.10,222.61 530.21,219.34 C 538.31,216.06 554.52,220.73 562.62,218.54 C 570.72,216.36 586.93,203.05 595.03,201.86 C 603.14,200.67 619.34,208.52 627.45,209.01 C 635.55,209.51 651.76,204.34 659.86,205.83 C 667.97,207.32 684.17,219.73 692.28,220.93 C 700.38,222.12 716.59,217.05 724.69,215.37 C 732.79,213.68 749.00,210.00 757.10,207.42 C 765.21,204.84 781.41,194.91 789.52,194.71 C 797.62,194.52 813.83,203.15 821.93,205.83 C 830.03,208.51 846.24,217.45 854.34,216.16 C 862.45,214.87 878.66,195.31 886.76,195.51 C 894.86,195.71 911.07,212.88 919.17,217.75 C 927.28,222.61 943.48,233.53 951.59,234.43 C 959.69,235.32 979.95,226.09 984.00,224.90 " fill="none" stroke="#2AAF6D" stroke-width="2.5"/>
+  <line x1="530.21" y1="16" x2="530.21" y2="294" stroke="#F59E0B" stroke-width="2" stroke-dasharray="5,4"/>
+  <rect x="469.21" y="2" width="122" height="17" rx="4" fill="rgba(245,158,11,.92)"/>
+  <text x="530.21" y="14" font-size="10" font-weight="700" fill="white" text-anchor="middle">SL старт 25.05 ▶</text>
+  <text x="44.00" y="310.00" font-size="9" fill="#9CA3AF" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif">05-10</text><text x="108.83" y="310.00" font-size="9" fill="#9CA3AF" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif">05-12</text><text x="173.66" y="310.00" font-size="9" fill="#9CA3AF" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif">05-14</text><text x="238.48" y="310.00" font-size="9" fill="#9CA3AF" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif">05-16</text><text x="303.31" y="310.00" font-size="9" fill="#9CA3AF" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif">05-18</text><text x="368.14" y="310.00" font-size="9" fill="#9CA3AF" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif">05-20</text><text x="432.97" y="310.00" font-size="9" fill="#9CA3AF" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif">05-22</text><text x="497.79" y="310.00" font-size="9" fill="#9CA3AF" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif">05-24</text><text x="562.62" y="310.00" font-size="9" fill="#9CA3AF" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif">05-26</text><text x="627.45" y="310.00" font-size="9" fill="#9CA3AF" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif">05-28</text><text x="692.28" y="310.00" font-size="9" fill="#9CA3AF" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif">05-30</text><text x="757.10" y="310.00" font-size="9" fill="#9CA3AF" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif">06-01</text><text x="821.93" y="310.00" font-size="9" fill="#9CA3AF" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif">06-03</text><text x="886.76" y="310.00" font-size="9" fill="#9CA3AF" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif">06-05</text><text x="951.59" y="310.00" font-size="9" fill="#9CA3AF" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif">06-07</text>
+  <rect x="44" y="344" width="14" height="4" rx="2" fill="#2AAF6D"/>
+  <text x="62" y="352" font-size="11" font-weight="600" fill="#1A1A1A">З рекламою (5 локацій)</text>
+  <rect x="239" y="344" width="14" height="4" rx="2" fill="#9CA3AF"/>
+  <text x="257" y="352" font-size="11" font-weight="600" fill="#1A1A1A">Без реклами (16 локацій)</text>
+  </svg>
+</div>
+
+
+<div class="sec" style="border:2px solid #2AAF6D;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+    <div class="sec-t" style="color:var(--dark);">📊 Дані з Bolt Food Partner Portal — всі 5 рекламних локацій</div>
+    <span style="background:rgba(42,175,109,.15);border:1px solid rgba(42,175,109,.3);border-radius:5px;padding:2px 9px;font-size:10px;font-weight:700;color:#16a057;margin-left:auto;">✅ Реальні дані реклами · 25 трав.–8 черв. 2026</span>
+  </div>
+  <div class="sec-s">Метрики Sponsored Listing з Bolt Merchant Portal. CTR, покази, ROAS недоступні в Databricks — тільки в Partner Portal.</div>
+  <div class="hr"></div>
+  <!-- Summary KPIs -->
+  <div class="g5" style="margin-bottom:16px;">
+    <div class="card green" style="text-align:center;">
+      <div class="cl">Середній ROAS (5 лок.)</div>
+      <div style="font-size:28px;font-weight:900;color:var(--green);">32.59×</div>
+      <div class="cd">середня рентабельність</div>
+    </div>
+    <div class="card green">
+      <div class="cl">Дохід від реклами (тотал)</div>
+      <div class="cv" style="color:var(--green);">413 003 ₴</div>
+      <div class="cd">GMV через SL · 5 локацій</div>
+    </div>
+    <div class="card">
+      <div class="cl">Замовлень через SL</div>
+      <div class="cv">674</div>
+      <div class="cd">всі рекламні точки</div>
+    </div>
+    <div class="card">
+      <div class="cl">Охоплення (тотал)</div>
+      <div class="cv">64 272</div>
+      <div class="cd">переглянули магазин</div>
+    </div>
+    <div class="card orange">
+      <div class="cl">Витрати SL (тотал)</div>
+      <div class="cv" style="color:var(--orange);">12 672 ₴</div>
+      <div class="cd">5 локацій</div>
+    </div>
+  </div>
+  <div class="g4" style="margin-bottom:18px;">
+    <div class="card green">
+      <div class="cl">Збільшення доходу (тотал)</div>
+      <div class="cv" style="color:var(--green);">+330 398 ₴</div>
+      <div class="cd">інкрементальний приріст</div>
+    </div>
+    <div class="card green">
+      <div class="cl">Чистий ефект (тотал)</div>
+      <div class="cv" style="color:var(--green);">+400 331 ₴</div>
+      <div class="cd">дохід − витрати · всі 5 лок.</div>
+    </div>
+    <div class="card blue">
+      <div class="cl">Середній CTR</div>
+      <div class="cv" style="color:var(--blue);">1.05%</div>
+      <div class="cd">переглядів → замовлень</div>
+    </div>
+    <div class="card blue">
+      <div class="cl">Середня конверсія</div>
+      <div class="cv" style="color:var(--blue);">1.0%</div>
+      <div class="cd">знайшли через SL → замовили</div>
+    </div>
+  </div>
+  <!-- Per-location table -->
+  <div style="font-size:13px;font-weight:700;margin-bottom:10px;">📍 Детальна таблиця по локаціях</div>
+  <div class="tscroll">
+  <table>
+    <thead><tr>
+      <th>Локація</th>
+      <th class="num">ROAS</th>
+      <th class="num">Дохід</th>
+      <th class="num">Замовл.</th>
+      <th class="num">Охоплення</th>
+      <th class="num">CTR</th>
+      <th class="num">Конверсія</th>
+      <th class="num">Витрати SL</th>
+      <th class="num">+Приріст доходу</th>
+      <th class="num">Чистий ефект</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+      <td><strong>Євразія Велика Васильківська</strong></td>
+      <td class="num"><span class="b bg">52.68×</span></td>
+      <td class="num" style="color:var(--green);font-weight:700;">133 472 ₴</td>
+      <td class="num">209</td>
+      <td class="num">19 033</td>
+      <td class="num">1.1%</td>
+      <td class="num">1.1%</td>
+      <td class="num">2 534 ₴</td>
+      <td class="num" style="color:var(--green);font-weight:700;">+106 778 ₴</td>
+      <td class="num"><span class="b bg">+130 938 ₴</span></td>
+    </tr><tr>
+      <td><strong>Євразія Дмитрівська</strong></td>
+      <td class="num"><span class="b bg">44.33×</span></td>
+      <td class="num" style="color:var(--green);font-weight:700;">112 347 ₴</td>
+      <td class="num">190</td>
+      <td class="num">19 746</td>
+      <td class="num">0.96%</td>
+      <td class="num">1.0%</td>
+      <td class="num">2 535 ₴</td>
+      <td class="num" style="color:var(--green);font-weight:700;">+89 876 ₴</td>
+      <td class="num"><span class="b bg">+109 812 ₴</span></td>
+    </tr><tr>
+      <td><strong>Євразія Межигірська</strong></td>
+      <td class="num"><span class="b bg">33.37×</span></td>
+      <td class="num" style="color:var(--green);font-weight:700;">84 581 ₴</td>
+      <td class="num">135</td>
+      <td class="num">9 349</td>
+      <td class="num">1.44%</td>
+      <td class="num">1.4%</td>
+      <td class="num">2 535 ₴</td>
+      <td class="num" style="color:var(--green);font-weight:700;">+67 664 ₴</td>
+      <td class="num"><span class="b bg">+82 046 ₴</span></td>
+    </tr><tr>
+      <td><strong>Євразія ТРЦ Республіка</strong></td>
+      <td class="num"><span class="b bo">22.55×</span></td>
+      <td class="num" style="color:var(--green);font-weight:700;">57 145 ₴</td>
+      <td class="num">89</td>
+      <td class="num">10 766</td>
+      <td class="num">0.83%</td>
+      <td class="num">0.8%</td>
+      <td class="num">2 534 ₴</td>
+      <td class="num" style="color:var(--green);font-weight:700;">+45 715 ₴</td>
+      <td class="num"><span class="b bg">+54 611 ₴</span></td>
+    </tr><tr>
+      <td><strong>Євразія Яр Вал</strong></td>
+      <td class="num"><span class="b br">10.04×</span></td>
+      <td class="num" style="color:var(--green);font-weight:700;">25 458 ₴</td>
+      <td class="num">51</td>
+      <td class="num">5 378</td>
+      <td class="num">0.95%</td>
+      <td class="num">0.9%</td>
+      <td class="num">2 534 ₴</td>
+      <td class="num" style="color:var(--green);font-weight:700;">+20 365 ₴</td>
+      <td class="num"><span class="b bg">+22 924 ₴</span></td>
+    </tr>
+      <tr style="background:rgba(42,175,109,.06);font-weight:700;">
+        <td>🌐 ТОТАЛ (5 локацій)</td>
+        <td class="num"><span class="b bg">32.59×</span></td>
+        <td class="num" style="color:var(--green);">413 003 ₴</td>
+        <td class="num">674</td>
+        <td class="num">64 272</td>
+        <td class="num">1.05%</td>
+        <td class="num">1.0%</td>
+        <td class="num" style="color:var(--orange);">12 672 ₴</td>
+        <td class="num" style="color:var(--green);">+330 398 ₴</td>
+        <td class="num"><span class="b bg">+400 331 ₴</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div style="font-size:11px;color:var(--muted);margin-top:10px;">
+    Джерело: Bolt Merchant Portal · Sponsored Listing · 25 трав.–8 черв. 2026 · CTR = замовлень / переглядів магазину
+  </div>
+</div>
+<!-- SL CAMPAIGN METRICS -->
+<div class="sec">
+  <div class="sec-t">🎯 Метрики Sponsored Listing — по кожній рекламній локації</div>
+  <div class="sec-s">Порівняння до (10–24 трав.) vs під час (25 трав.–8 черв.) · Обидва відрізки по 15 днів</div>
+  <div class="hr"></div>
+  <div class="tscroll">
+  <table>
+    <thead><tr>
+      <th>Локація</th>
+      <th class="num">Замовлень ДО</th>
+      <th class="num">Замовлень ПІД ЧАС</th>
+      <th class="num">Приріст</th>
+      <th class="num">Інкрем. замовлень</th>
+      <th class="num">Витрати SL ₴</th>
+      <th class="num">Інкрем. виручка ₴</th>
+      <th class="num">Чистий ефект (₴)</th>
+      <th class="num">Мультипл.</th>
+    </tr></thead>
+    <tbody><tr>
+      <td><strong>Євразія Дмитрівська</strong></td>
+      <td class="num">264</td>
+      <td class="num"><strong style="color:#2AAF6D;">411</strong></td>
+      <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲55.7%</span></td>
+      <td class="num">147</td>
+      <td class="num">1 157 ₴</td>
+      <td class="num">132 618 ₴</td>
+      <td class="num"><span class="b bg">+131 462 ₴</span></td>
+      <td class="num" style="color:#9CA3AF;font-size:11px;">114.7x</td>
+    </tr><tr>
+      <td><strong>Євразія ТРЦ Республіка</strong></td>
+      <td class="num">102</td>
+      <td class="num"><strong style="color:#2AAF6D;">159</strong></td>
+      <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲55.9%</span></td>
+      <td class="num">57</td>
+      <td class="num">1 157 ₴</td>
+      <td class="num">60 896 ₴</td>
+      <td class="num"><span class="b bg">+59 740 ₴</span></td>
+      <td class="num" style="color:#9CA3AF;font-size:11px;">52.7x</td>
+    </tr><tr>
+      <td><strong>Євразія Велика Васильківська</strong></td>
+      <td class="num">341</td>
+      <td class="num"><strong style="color:#2AAF6D;">462</strong></td>
+      <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲35.5%</span></td>
+      <td class="num">121</td>
+      <td class="num">1 156 ₴</td>
+      <td class="num">104 897 ₴</td>
+      <td class="num"><span class="b bg">+103 742 ₴</span></td>
+      <td class="num" style="color:#9CA3AF;font-size:11px;">90.7x</td>
+    </tr><tr>
+      <td><strong>Євразія Яр Вал</strong></td>
+      <td class="num">93</td>
+      <td class="num"><strong style="color:#2AAF6D;">150</strong></td>
+      <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲61.3%</span></td>
+      <td class="num">57</td>
+      <td class="num">1 157 ₴</td>
+      <td class="num">44 770 ₴</td>
+      <td class="num"><span class="b bg">+43 614 ₴</span></td>
+      <td class="num" style="color:#9CA3AF;font-size:11px;">38.7x</td>
+    </tr><tr>
+      <td><strong>Євразія Межигірська</strong></td>
+      <td class="num">260</td>
+      <td class="num"><strong style="color:#2AAF6D;">357</strong></td>
+      <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲37.3%</span></td>
+      <td class="num">97</td>
+      <td class="num">1 157 ₴</td>
+      <td class="num">81 726 ₴</td>
+      <td class="num"><span class="b bg">+80 570 ₴</span></td>
+      <td class="num" style="color:#9CA3AF;font-size:11px;">70.7x</td>
+    </tr></tbody>
+  </table>
+  </div>
+  <div style="background:#FFF7ED;border:1px solid #FED7AA;border-radius:9px;padding:12px 14px;margin-top:12px;font-size:11px;color:#374151;line-height:1.6;">
+    ℹ️ <strong>Як читати таблицю:</strong> «Інкрем. виручка» = приріст замовлень × AOV (GMV до знижок). «Чистий ефект» = Інкрем. виручка − витрати на SL (в ₴). «Мультипл.» = Інкрем. виручка / витрати на SL (скільки гривень виручки принесла кожна вкладена гривня).
+  <br><br>📊 <strong>CTR та Impressions:</strong> Ці метрики фіксуються в Bolt Food Partner Portal (рекламна платформа) і <strong>не зберігаються в Databricks</strong>. За результатами MVP-тестування SL по Bolt Food Ukraine: CTR = 8–12%, приріст замовлень = +15–35%.
+  </div>
+</div>
+
+<!-- FREQUENCY ANALYSIS -->
+<div class="sec">
+  <div class="sec-t">🔄 Частота замовлень (замовлень/активний клієнт)</div>
+  <div class="sec-s">Зміна купівельної активності до та під час реклами</div>
+  <div class="hr"></div>
+  <div class="g2">
+    <div>
+      <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:10px;">🎯 Локації З рекламою</div>
+      <table>
+        <thead><tr><th>Локація</th><th class="num">ДО</th><th class="num">ПІД ЧАС</th><th class="num">Зміна</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Євразія Межигірська</td>
+            <td class="num">1.49×</td>
+            <td class="num"><strong>1.42×</strong></td>
+            <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼5.2%</span></td>
+          </tr><tr>
+            <td>Євразія Дмитрівська</td>
+            <td class="num">1.38×</td>
+            <td class="num"><strong>1.25×</strong></td>
+            <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼9.9%</span></td>
+          </tr><tr>
+            <td>Євразія Велика Васильківська</td>
+            <td class="num">1.32×</td>
+            <td class="num"><strong>1.26×</strong></td>
+            <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼5.0%</span></td>
+          </tr><tr>
+            <td>Євразія Яр Вал</td>
+            <td class="num">1.31×</td>
+            <td class="num"><strong>1.36×</strong></td>
+            <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲4.1%</span></td>
+          </tr><tr>
+            <td>Євразія ТРЦ Республіка</td>
+            <td class="num">1.29×</td>
+            <td class="num"><strong>1.11×</strong></td>
+            <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼13.9%</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px;">📦 Локації БЕЗ реклами (вибірка)</div>
+      <table>
+        <thead><tr><th>Локація</th><th class="num">ДО</th><th class="num">ПІД ЧАС</th><th class="num">Зміна</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Євразія Лесі Українки</td>
+            <td class="num">1.64×</td>
+            <td class="num"><strong>1.60×</strong></td>
+            <td class="num"><span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈-2.6%</span></td>
+          </tr><tr>
+            <td>Євразія на Нивках</td>
+            <td class="num">1.37×</td>
+            <td class="num"><strong>1.36×</strong></td>
+            <td class="num"><span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈-0.5%</span></td>
+          </tr><tr>
+            <td>Євразія Смарт Плаза Оболонь</td>
+            <td class="num">1.28×</td>
+            <td class="num"><strong>1.29×</strong></td>
+            <td class="num"><span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈+0.8%</span></td>
+          </tr><tr>
+            <td>Євразія Миколайчука</td>
+            <td class="num">0.00×</td>
+            <td class="num"><strong>0.00×</strong></td>
+            <td class="num"><span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈+0.0%</span></td>
+          </tr><tr>
+            <td>Євразія Григоренка</td>
+            <td class="num">1.44×</td>
+            <td class="num"><strong>1.45×</strong></td>
+            <td class="num"><span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈+0.4%</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- BOLT+ ANALYSIS -->
+<div class="sec">
+  <div class="sec-t">⚡ Bolt+ підписники — частка у виручці</div>
+  <div class="sec-s">Зміна частки замовлень від підписників Bolt+ до та під час реклами</div>
+  <div class="hr"></div>
+  <div class="tscroll">
+  <table>
+    <thead><tr>
+      <th>Локація</th>
+      <th class="num">Bolt+ частка ДО</th>
+      <th class="num">Bolt+ частка ПІД ЧАС</th>
+      <th class="num">Зміна</th>
+      <th>Коментар</th>
+    </tr></thead>
+    <tbody>
+      <tr style='background:rgba(42,175,109,.04);'>
+        <td>🎯 <strong>Євразія ТРЦ Республіка</strong></td>
+        <td class="num">24.7%</td>
+        <td class="num"><strong>15.5%</strong></td>
+        <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼37.2%</span></td>
+        <td style="font-size:11px;color:var(--muted);">SL-реклама</td>
+      </tr><tr >
+        <td><strong>Євразія Смарт Плаза Оболонь</strong></td>
+        <td class="num">18.0%</td>
+        <td class="num"><strong>19.7%</strong></td>
+        <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲9.4%</span></td>
+        <td style="font-size:11px;color:var(--muted);">Без реклами</td>
+      </tr><tr style='background:rgba(42,175,109,.04);'>
+        <td>🎯 <strong>Євразія Яр Вал</strong></td>
+        <td class="num">15.5%</td>
+        <td class="num"><strong>14.0%</strong></td>
+        <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼9.7%</span></td>
+        <td style="font-size:11px;color:var(--muted);">SL-реклама</td>
+      </tr><tr >
+        <td><strong>Євразія Лесі Українки</strong></td>
+        <td class="num">33.1%</td>
+        <td class="num"><strong>35.2%</strong></td>
+        <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲6.3%</span></td>
+        <td style="font-size:11px;color:var(--muted);">Без реклами</td>
+      </tr><tr >
+        <td><strong>Євразія Retroville</strong></td>
+        <td class="num">17.9%</td>
+        <td class="num"><strong>21.3%</strong></td>
+        <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲19.0%</span></td>
+        <td style="font-size:11px;color:var(--muted);">Без реклами</td>
+      </tr><tr >
+        <td><strong>Євразія на Нивках</strong></td>
+        <td class="num">22.5%</td>
+        <td class="num"><strong>24.1%</strong></td>
+        <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲7.1%</span></td>
+        <td style="font-size:11px;color:var(--muted);">Без реклами</td>
+      </tr><tr >
+        <td><strong>Євразія Григоренка</strong></td>
+        <td class="num">21.7%</td>
+        <td class="num"><strong>24.5%</strong></td>
+        <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲12.9%</span></td>
+        <td style="font-size:11px;color:var(--muted);">Без реклами</td>
+      </tr><tr >
+        <td><strong>Євразія Окіпної</strong></td>
+        <td class="num">23.8%</td>
+        <td class="num"><strong>20.6%</strong></td>
+        <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼13.4%</span></td>
+        <td style="font-size:11px;color:var(--muted);">Без реклами</td>
+      </tr><tr >
+        <td><strong>Євразія Драгоманова</strong></td>
+        <td class="num">26.7%</td>
+        <td class="num"><strong>21.7%</strong></td>
+        <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼18.7%</span></td>
+        <td style="font-size:11px;color:var(--muted);">Без реклами</td>
+      </tr><tr >
+        <td><strong>Євразія Червоної Калини 44а</strong></td>
+        <td class="num">20.5%</td>
+        <td class="num"><strong>17.6%</strong></td>
+        <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼14.1%</span></td>
+        <td style="font-size:11px;color:var(--muted);">Без реклами</td>
+      </tr><tr >
+        <td><strong>Євразія Червоної Калини 5В</strong></td>
+        <td class="num">20.9%</td>
+        <td class="num"><strong>26.4%</strong></td>
+        <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲26.3%</span></td>
+        <td style="font-size:11px;color:var(--muted);">Без реклами</td>
+      </tr><tr style='background:rgba(42,175,109,.04);'>
+        <td>🎯 <strong>Євразія Велика Васильківська</strong></td>
+        <td class="num">19.7%</td>
+        <td class="num"><strong>21.7%</strong></td>
+        <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲10.2%</span></td>
+        <td style="font-size:11px;color:var(--muted);">SL-реклама</td>
+      </tr><tr >
+        <td><strong>Євразія Рогнідинська</strong></td>
+        <td class="num">25.0%</td>
+        <td class="num"><strong>29.5%</strong></td>
+        <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲18.0%</span></td>
+        <td style="font-size:11px;color:var(--muted);">Без реклами</td>
+      </tr><tr style='background:rgba(42,175,109,.04);'>
+        <td>🎯 <strong>Євразія Межигірська</strong></td>
+        <td class="num">21.9%</td>
+        <td class="num"><strong>19.1%</strong></td>
+        <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼12.8%</span></td>
+        <td style="font-size:11px;color:var(--muted);">SL-реклама</td>
+      </tr><tr style='background:rgba(42,175,109,.04);'>
+        <td>🎯 <strong>Євразія Дмитрівська</strong></td>
+        <td class="num">16.3%</td>
+        <td class="num"><strong>16.2%</strong></td>
+        <td class="num"><span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈-0.6%</span></td>
+        <td style="font-size:11px;color:var(--muted);">SL-реклама</td>
+      </tr><tr >
+        <td><strong>Євразія Вишневе</strong></td>
+        <td class="num">18.8%</td>
+        <td class="num"><strong>17.0%</strong></td>
+        <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼9.6%</span></td>
+        <td style="font-size:11px;color:var(--muted);">Без реклами</td>
+      </tr><tr >
+        <td><strong>Євразія Університетська (Ірпінь)</strong></td>
+        <td class="num">23.7%</td>
+        <td class="num"><strong>15.9%</strong></td>
+        <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼32.9%</span></td>
+        <td style="font-size:11px;color:var(--muted);">Без реклами</td>
+      </tr><tr >
+        <td><strong>Євразія Рудницького</strong></td>
+        <td class="num">27.5%</td>
+        <td class="num"><strong>31.5%</strong></td>
+        <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲14.5%</span></td>
+        <td style="font-size:11px;color:var(--muted);">Без реклами</td>
+      </tr><tr >
+        <td><strong>Євразія Мангал</strong></td>
+        <td class="num">28.7%</td>
+        <td class="num"><strong>34.1%</strong></td>
+        <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲18.8%</span></td>
+        <td style="font-size:11px;color:var(--muted);">Без реклами</td>
+      </tr><tr >
+        <td><strong>Євразія Експрес</strong></td>
+        <td class="num">38.7%</td>
+        <td class="num"><strong>45.5%</strong></td>
+        <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲17.6%</span></td>
+        <td style="font-size:11px;color:var(--muted);">Без реклами</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- ALL LOCATIONS TABLE -->
+<div class="sec">
+  <div class="sec-t">📍 Всі 21 локація — детальна таблиця</div>
+  <div class="sec-s">🎯 = локації з Sponsored Listing · Порівняння до та під час реклами</div>
+  <div class="hr"></div>
+  <div class="tscroll">
+  <table>
+    <thead><tr>
+      <th>Локація</th>
+      <th class="num">Замовлення (ДО → ПІД ЧАС)</th>
+      <th class="num">Приріст</th>
+      <th class="num">Нові клієнти</th>
+      <th class="num">Частота</th>
+      <th class="num">Bolt+ частка</th>
+      <th>Статус</th>
+    </tr></thead>
+    <tbody><tr style="background:rgba(42,175,109,.04);">
+      <td><strong>🎯 Євразія Межигірська</strong></td>
+      <td class="num">260 → <strong>357</strong></td>
+      <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲37.3%</span></td>
+      <td class="num">174 → 198 <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲13.8%</span></td>
+      <td class="num">1.49× → 1.42× <span style="color:#EF4444;font-size:12px;font-weight:700;">▼5.2%</span></td>
+      <td class="num">22% → 19% <span style="color:#EF4444;font-size:12px;font-weight:700;">▼12.8%</span></td>
+      <td class="num"><span class='b bg'>З рекламою</span></td>
+    </tr><tr style="background:rgba(42,175,109,.04);">
+      <td><strong>🎯 Євразія Дмитрівська</strong></td>
+      <td class="num">264 → <strong>411</strong></td>
+      <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲55.7%</span></td>
+      <td class="num">191 → 280 <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲46.6%</span></td>
+      <td class="num">1.38× → 1.25× <span style="color:#EF4444;font-size:12px;font-weight:700;">▼9.9%</span></td>
+      <td class="num">16% → 16% <span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈-0.6%</span></td>
+      <td class="num"><span class='b bg'>З рекламою</span></td>
+    </tr><tr style="background:rgba(42,175,109,.04);">
+      <td><strong>🎯 Євразія Велика Васильківська</strong></td>
+      <td class="num">341 → <strong>462</strong></td>
+      <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲35.5%</span></td>
+      <td class="num">258 → 294 <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲14.0%</span></td>
+      <td class="num">1.32× → 1.26× <span style="color:#EF4444;font-size:12px;font-weight:700;">▼5.0%</span></td>
+      <td class="num">20% → 22% <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲10.2%</span></td>
+      <td class="num"><span class='b bg'>З рекламою</span></td>
+    </tr><tr style="background:rgba(42,175,109,.04);">
+      <td><strong>🎯 Євразія Яр Вал</strong></td>
+      <td class="num">93 → <strong>150</strong></td>
+      <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲61.3%</span></td>
+      <td class="num">71 → 90 <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲26.8%</span></td>
+      <td class="num">1.31× → 1.36× <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲4.1%</span></td>
+      <td class="num">16% → 14% <span style="color:#EF4444;font-size:12px;font-weight:700;">▼9.7%</span></td>
+      <td class="num"><span class='b bg'>З рекламою</span></td>
+    </tr><tr style="background:rgba(42,175,109,.04);">
+      <td><strong>🎯 Євразія ТРЦ Республіка</strong></td>
+      <td class="num">102 → <strong>159</strong></td>
+      <td class="num"><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲55.9%</span></td>
+      <td class="num">79 → 119 <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲50.6%</span></td>
+      <td class="num">1.29× → 1.11× <span style="color:#EF4444;font-size:12px;font-weight:700;">▼13.9%</span></td>
+      <td class="num">25% → 16% <span style="color:#EF4444;font-size:12px;font-weight:700;">▼37.2%</span></td>
+      <td class="num"><span class='b bg'>З рекламою</span></td>
+    </tr><tr style="">
+      <td><strong> Євразія Смарт Плаза Оболонь</strong></td>
+      <td class="num">337 → <strong>319</strong></td>
+      <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼5.3%</span></td>
+      <td class="num">264 → 172 <span style="color:#EF4444;font-size:12px;font-weight:700;">▼34.8%</span></td>
+      <td class="num">1.28× → 1.29× <span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈+0.8%</span></td>
+      <td class="num">18% → 20% <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲9.4%</span></td>
+      <td class="num"><span class='b'>Без реклами</span></td>
+    </tr><tr style="">
+      <td><strong> Євразія Лесі Українки</strong></td>
+      <td class="num">485 → <strong>445</strong></td>
+      <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼8.2%</span></td>
+      <td class="num">295 → 185 <span style="color:#EF4444;font-size:12px;font-weight:700;">▼37.3%</span></td>
+      <td class="num">1.64× → 1.60× <span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈-2.6%</span></td>
+      <td class="num">33% → 35% <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲6.3%</span></td>
+      <td class="num"><span class='b'>Без реклами</span></td>
+    </tr><tr style="">
+      <td><strong> Євразія Retroville</strong></td>
+      <td class="num">158 → <strong>109</strong></td>
+      <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼31.0%</span></td>
+      <td class="num">131 → 50 <span style="color:#EF4444;font-size:12px;font-weight:700;">▼61.8%</span></td>
+      <td class="num">1.21× → 1.47× <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲22.1%</span></td>
+      <td class="num">18% → 21% <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲19.0%</span></td>
+      <td class="num"><span class='b'>Без реклами</span></td>
+    </tr><tr style="">
+      <td><strong> Євразія на Нивках</strong></td>
+      <td class="num">531 → <strong>505</strong></td>
+      <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼4.9%</span></td>
+      <td class="num">387 → 255 <span style="color:#EF4444;font-size:12px;font-weight:700;">▼34.1%</span></td>
+      <td class="num">1.37× → 1.36× <span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈-0.5%</span></td>
+      <td class="num">22% → 24% <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲7.1%</span></td>
+      <td class="num"><span class='b'>Без реклами</span></td>
+    </tr><tr style="">
+      <td><strong> Євразія Миколайчука</strong></td>
+      <td class="num">0 → <strong>0</strong></td>
+      <td class="num"><span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈+0.0%</span></td>
+      <td class="num">0 → 0 <span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈+0.0%</span></td>
+      <td class="num">0.00× → 0.00× <span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈+0.0%</span></td>
+      <td class="num">0% → 0% <span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈+0.0%</span></td>
+      <td class="num"><span class='b'>Без реклами</span></td>
+    </tr><tr style="">
+      <td><strong> Євразія Григоренка</strong></td>
+      <td class="num">493 → <strong>492</strong></td>
+      <td class="num"><span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈-0.2%</span></td>
+      <td class="num">342 → 233 <span style="color:#EF4444;font-size:12px;font-weight:700;">▼31.9%</span></td>
+      <td class="num">1.44× → 1.45× <span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈+0.4%</span></td>
+      <td class="num">22% → 24% <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲12.9%</span></td>
+      <td class="num"><span class='b'>Без реклами</span></td>
+    </tr><tr style="">
+      <td><strong> Євразія Окіпної</strong></td>
+      <td class="num">366 → <strong>336</strong></td>
+      <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼8.2%</span></td>
+      <td class="num">250 → 146 <span style="color:#EF4444;font-size:12px;font-weight:700;">▼41.6%</span></td>
+      <td class="num">1.46× → 1.46× <span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈-0.2%</span></td>
+      <td class="num">24% → 21% <span style="color:#EF4444;font-size:12px;font-weight:700;">▼13.4%</span></td>
+      <td class="num"><span class='b'>Без реклами</span></td>
+    </tr><tr style="">
+      <td><strong> Євразія Драгоманова</strong></td>
+      <td class="num">218 → <strong>218</strong></td>
+      <td class="num"><span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈+0.0%</span></td>
+      <td class="num">161 → 112 <span style="color:#EF4444;font-size:12px;font-weight:700;">▼30.4%</span></td>
+      <td class="num">1.35× → 1.36× <span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈+0.6%</span></td>
+      <td class="num">27% → 22% <span style="color:#EF4444;font-size:12px;font-weight:700;">▼18.7%</span></td>
+      <td class="num"><span class='b'>Без реклами</span></td>
+    </tr><tr style="">
+      <td><strong> Євразія Червоної Калини 44а</strong></td>
+      <td class="num">181 → <strong>183</strong></td>
+      <td class="num"><span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈+1.1%</span></td>
+      <td class="num">134 → 88 <span style="color:#EF4444;font-size:12px;font-weight:700;">▼34.3%</span></td>
+      <td class="num">1.35× → 1.38× <span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈+1.9%</span></td>
+      <td class="num">20% → 18% <span style="color:#EF4444;font-size:12px;font-weight:700;">▼14.1%</span></td>
+      <td class="num"><span class='b'>Без реклами</span></td>
+    </tr><tr style="">
+      <td><strong> Євразія Червоної Калини 5В</strong></td>
+      <td class="num">189 → <strong>158</strong></td>
+      <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼16.4%</span></td>
+      <td class="num">142 → 85 <span style="color:#EF4444;font-size:12px;font-weight:700;">▼40.1%</span></td>
+      <td class="num">1.33× → 1.31× <span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈-1.9%</span></td>
+      <td class="num">21% → 26% <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲26.3%</span></td>
+      <td class="num"><span class='b'>Без реклами</span></td>
+    </tr><tr style="">
+      <td><strong> Євразія Рогнідинська</strong></td>
+      <td class="num">131 → <strong>121</strong></td>
+      <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼7.6%</span></td>
+      <td class="num">97 → 54 <span style="color:#EF4444;font-size:12px;font-weight:700;">▼44.3%</span></td>
+      <td class="num">1.35× → 1.49× <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲10.6%</span></td>
+      <td class="num">25% → 30% <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲18.0%</span></td>
+      <td class="num"><span class='b'>Без реклами</span></td>
+    </tr><tr style="">
+      <td><strong> Євразія Вишневе</strong></td>
+      <td class="num">323 → <strong>320</strong></td>
+      <td class="num"><span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈-0.9%</span></td>
+      <td class="num">228 → 166 <span style="color:#EF4444;font-size:12px;font-weight:700;">▼27.2%</span></td>
+      <td class="num">1.42× → 1.39× <span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈-2.2%</span></td>
+      <td class="num">19% → 17% <span style="color:#EF4444;font-size:12px;font-weight:700;">▼9.6%</span></td>
+      <td class="num"><span class='b'>Без реклами</span></td>
+    </tr><tr style="">
+      <td><strong> Євразія Університетська (Ірпінь)</strong></td>
+      <td class="num">78 → <strong>71</strong></td>
+      <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼9.0%</span></td>
+      <td class="num">60 → 37 <span style="color:#EF4444;font-size:12px;font-weight:700;">▼38.3%</span></td>
+      <td class="num">1.30× → 1.31× <span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈+1.1%</span></td>
+      <td class="num">24% → 16% <span style="color:#EF4444;font-size:12px;font-weight:700;">▼32.9%</span></td>
+      <td class="num"><span class='b'>Без реклами</span></td>
+    </tr><tr style="">
+      <td><strong> Євразія Рудницького</strong></td>
+      <td class="num">316 → <strong>290</strong></td>
+      <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼8.2%</span></td>
+      <td class="num">218 → 144 <span style="color:#EF4444;font-size:12px;font-weight:700;">▼33.9%</span></td>
+      <td class="num">1.45× → 1.41× <span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈-2.4%</span></td>
+      <td class="num">28% → 32% <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲14.5%</span></td>
+      <td class="num"><span class='b'>Без реклами</span></td>
+    </tr><tr style="">
+      <td><strong> Євразія Мангал</strong></td>
+      <td class="num">43 → <strong>36</strong></td>
+      <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼16.3%</span></td>
+      <td class="num">37 → 28 <span style="color:#EF4444;font-size:12px;font-weight:700;">▼24.3%</span></td>
+      <td class="num">1.16× → 1.12× <span style="color:#EF4444;font-size:12px;font-weight:700;">▼3.2%</span></td>
+      <td class="num">29% → 34% <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲18.8%</span></td>
+      <td class="num"><span class='b'>Без реклами</span></td>
+    </tr><tr style="">
+      <td><strong> Євразія Експрес</strong></td>
+      <td class="num">132 → <strong>109</strong></td>
+      <td class="num"><span style="color:#EF4444;font-size:12px;font-weight:700;">▼17.4%</span></td>
+      <td class="num">83 → 53 <span style="color:#EF4444;font-size:12px;font-weight:700;">▼36.1%</span></td>
+      <td class="num">1.59× → 1.60× <span style="color:#9CA3AF;font-size:12px;font-weight:600;">≈+0.8%</span></td>
+      <td class="num">39% → 46% <span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲17.6%</span></td>
+      <td class="num"><span class='b'>Без реклами</span></td>
+    </tr></tbody>
+  </table>
+  </div>
+</div>
+
+<!-- INSIGHTS -->
+<div class="sec">
+  <div class="sec-t">💡 Ключові висновки кампанії</div>
+  <div class="hr"></div>
+  <div class="g2">
+    <div style="background:#F0FDF4;border-radius:10px;padding:15px;border-left:4px solid var(--green);">
+      <div style="font-size:13px;font-weight:700;color:#065F46;margin-bottom:10px;">✅ Позитивні результати SL</div>
+      <div style="font-size:12px;color:#374151;line-height:1.7;">
+        <div style="margin-bottom:6px;padding-left:8px;border-left:2px solid var(--green);">Локації з рекламою показали <strong>+479 замовлень</strong> (<span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲45.2%</span>) vs попередній період</div>
+        <div style="margin-bottom:6px;padding-left:8px;border-left:2px solid var(--green);">Нових клієнтів стало <strong>+208</strong> (<span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲26.9%</span>)</div>
+        <div style="margin-bottom:6px;padding-left:8px;border-left:2px solid var(--green);">Виручка зросла на <strong><span style="color:#2AAF6D;font-size:12px;font-weight:700;">▲49.5%</span></strong></div>
+        <div style="padding-left:8px;border-left:2px solid var(--green);">Без-рекламні локації показали <strong><span style="color:#EF4444;font-size:12px;font-weight:700;">▼6.8%</span></strong> — тобто приріст у рекламних точок вищий</div>
+      </div>
+    </div>
+    <div style="background:#FFF7ED;border-radius:10px;padding:15px;border-left:4px solid var(--orange);">
+      <div style="font-size:13px;font-weight:700;color:#92400E;margin-bottom:10px;">📈 Рекомендації</div>
+      <div style="font-size:12px;color:#374151;line-height:1.7;">
+        <div style="margin-bottom:6px;padding-left:8px;border-left:2px solid var(--orange);">Розширити SL на локації з найбільшим потенціалом: <strong>Нивки, Лесі Українки, Григоренка</strong></div>
+        <div style="margin-bottom:6px;padding-left:8px;border-left:2px solid var(--orange);">Поєднати SL з промо пропозиціями</div>
+        <div style="padding-left:8px;border-left:2px solid var(--orange);">Запустити нову 2-тижневу SL-кампанію після паузи 2–3 тижні для свіжого залучення</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GLOSSARY -->
+<div class="gl-sec">
+  <div class="sec-t">📖 Глосарій показників</div>
+  <div class="sec-s">Пояснення всіх метрик звіту</div>
+  <div class="hr"></div>
+  <div class="gl-row"><span class="gl-t">Sponsored Listing (SL)</span><span class="gl-d">Платний рекламний формат Bolt Food: заклад розміщується на преміум-позиції в пошуку та на головному екрані додатку. Підвищує видимість та кількість переглядів меню.</span></div>
+  <div class="gl-row"><span class="gl-t">Impressions (Покази)</span><span class="gl-d">Кількість разів, коли рекламна картка закладу була показана користувачу в додатку. Відстежується в Partner Portal / Bolt Food Ads Platform, не в Databricks.</span></div>
+  <div class="gl-row"><span class="gl-t">CTR (Click-Through Rate)</span><span class="gl-d">Відсоток користувачів, які натиснули на картку закладу після перегляду реклами. CTR = кліки / покази × 100%. Ціль для SL: 8–12%. Дані з Partner Portal.</span></div>
+  <div class="gl-row"><span class="gl-t">Інкрементальні замовлення</span><span class="gl-d">Додаткові замовлення, що з'явились завдяки рекламі = замовлення під час реклами − замовлення до реклами (при однаковій к-сті днів).</span></div>
+  <div class="gl-row"><span class="gl-t">ROI (Return on Investment)</span><span class="gl-d">Повернення на інвестиції = (інкрем. замовлення × AOV × ставка комісії ~10%) / витрати на SL × 100%. ROI &gt; 100% означає, що реклама окупилась.</span></div>
+  <div class="gl-row"><span class="gl-t">Частота замовлень</span><span class="gl-d">Середня кількість замовлень на одного активного клієнта за 15-денний період = замовлень / унікальних активних клієнтів.</span></div>
+  <div class="gl-row"><span class="gl-t">Нові клієнти</span><span class="gl-d">Унікальні користувачі, для яких даний заклад — перший в їхній замовленні за вказаний 15-денний відрізок.</span></div>
+  <div class="gl-row"><span class="gl-t">Bolt+ частка</span><span class="gl-d">Відсоток GMV (виручки), що генерується підписниками Bolt+ (платна підписка з безкоштовною або зниженою доставкою). Джерело: fact_provider_weekly.bolt_plus_delivery_gmv_share.</span></div>
+  <div class="gl-row"><span class="gl-t">Availability Rate</span><span class="gl-d">Частка часу, коли заклад був відкритий і доступний для прийому замовлень. Ціль ≥ 95%.</span></div>
+  <div class="gl-row"><span class="gl-t">Виручка до знижки</span><span class="gl-d">Загальна сума замовлень за цінами меню (GMV, Gross Merchandise Value) без вирахування будь-яких знижок.</span></div>
+  <div class="gl-row"><span class="gl-t">Виручка після знижки</span><span class="gl-d">Фактична сума замовлень після вирахування всіх промо-знижок (bolt-промо + партнерські знижки).</span></div>
+  <div class="gl-row"><span class="gl-t">Bolt-промо</span><span class="gl-d">Сума витрат Bolt Food на знижки та акції для просування конкретного закладу або категорії замовлень.</span></div>
+  <div class="gl-row"><span class="gl-t">Порівнювальний період</span><span class="gl-d">ДО реклами: 10–24 травня 2026 (15 днів) · ПІД ЧАС реклами: 25 травня – 8 червня 2026 (15 днів). Однакова тривалість забезпечує коректне порівняння.</span></div>
+</div>
+
+<div class="footer">
+  Bolt Food Ukraine × Євразія · Sponsored Listing аналітика · 25 трав.–8 черв. 2026<br>
+  Конфіденційний звіт · Дані: Databricks bolt-incentives<br>
+  <span style="font-size:10px;">etl_delivery_order_monetary_metrics · fact_provider_weekly · ads_reporting_provider_reporting</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+name: Block internal files
+on:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuse internal / admin paths
+        run: |
+          if [ -d internal ] || [ -f admin-3e561cef51.html ]; then
+            echo "Public Pages repo must not contain internal/ or admin dashboard."
+            exit 1
+          fi

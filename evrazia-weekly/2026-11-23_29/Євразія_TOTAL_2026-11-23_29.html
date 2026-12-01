@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Євразія · Мережа тотал · Bolt Food · 23–29 лист 2026</title>
+<style>
+:root{--color-content-action-primary:#2A9C64;--color-content-tertiary:#5F6563;--color-border-separator:#DEE2E1;--color-layer-floor-1:#FFFFFF;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#F8F9FA;color:#1A1A1A;line-height:1.6;max-width:1100px;margin:0 auto;padding:0 0 40px;}
+.hero{color:white;padding:36px 36px 28px;position:relative;overflow:hidden;}
+.hero::before{content:"";position:absolute;top:-60px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(255,255,255,.1) 0%,transparent 70%);border-radius:50%;}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;padding:4px 12px;border-radius:4px;margin-bottom:12px;}
+.hero h1{font-size:26px;font-weight:800;line-height:1.2;margin-bottom:6px;}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:18px;}
+.kpis{display:flex;gap:20px;flex-wrap:wrap;}
+.kpi{font-size:12px;color:rgba(255,255,255,.4);}
+.kpi strong{display:block;font-size:22px;font-weight:700;color:white;margin-bottom:1px;}
+.wrap{padding:0 26px;}
+.sec{padding:28px 0 0;}
+.sec-t{font-size:17px;font-weight:700;margin-bottom:4px;}
+.sec-s{font-size:12px;color:#6B7280;margin-bottom:14px;}
+.hr{height:1px;background:#E8E8E8;margin:0 0 16px;}
+.card{background:white;border-radius:11px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);}
+.cl{font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.8px;margin-bottom:3px;}
+.cv{font-size:23px;font-weight:800;margin-bottom:2px;}
+.cd{font-size:11px;color:#9CA3AF;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.g6{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;}
+@media(max-width:900px){.g4,.g6{grid-template-columns:repeat(2,1fr);}}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{background:#F8F9FA;padding:8px 11px;text-align:left;font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #E8E8E8;}
+td{padding:8px 11px;border-bottom:1px solid #F3F4F6;vertical-align:middle;}
+tr:hover td{background:#FAFAFA;}
+.num{text-align:right;}
+.b{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;}
+.bg{background:rgba(52,209,134,.15);color:#16a057;}
+.bo{background:rgba(245,158,11,.15);color:#b46309;}
+.br{background:rgba(239,68,68,.15);color:#dc2626;}
+.pb{height:5px;background:#E8E8E8;border-radius:3px;overflow:hidden;margin-top:3px;}
+.pf{height:100%;border-radius:3px;}
+.dish-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.footer{background:#0d2a1a;color:rgba(255,255,255,.3);text-align:center;padding:16px;font-size:11px;margin-top:28px;}
+a.loclink{color:inherit;text-decoration:none;font-weight:600;}
+a.loclink:hover{text-decoration:underline;}
+.rv{background:white;border-radius:8px;padding:10px;box-shadow:0 1px 4px rgba(0,0,0,.05);margin-bottom:6px;}
+.rv.neg{border-left:3px solid #EF4444;}
+.rv.pos{border-left:3px solid #2AAF6D;}
+.rv.mid{border-left:3px solid #5F6563;}
+.rv-s{font-size:11px;margin-bottom:2px;}
+.rv-t{font-size:11px;color:#374151;line-height:1.5;}
+.rv-a{font-size:10px;color:#6B7280;margin-top:6px;}
+.rv-loc{margin-bottom:14px;}
+.rv-loc-t{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.rv-loc-n{font-size:10px;font-weight:700;color:#6B7280;background:#F3F4F6;border-radius:999px;padding:2px 8px;}
+.trend-chart{background:var(--color-layer-floor-1);border-radius:16px;padding:14px 14px 8px;overflow:hidden;}
+.trend-chart svg{display:block;width:100%;height:auto;min-height:220px;}
+.trend-legend{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 8px;font-size:11px;color:var(--color-content-tertiary);}
+.trend-key{display:inline-flex;align-items:center;gap:6px;}
+.trend-line{width:22px;height:3px;border-radius:600rem;background:var(--color-content-action-primary);}
+.trend-line.prev{height:0;border-top:2px dashed var(--color-content-tertiary);background:none;}
+.funnel{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.fstep{background:#F8F9FA;border-radius:10px;padding:12px 14px;text-align:center;flex:1;min-width:110px;}
+.fstep .fv{font-size:20px;font-weight:800;line-height:1.1;}
+.fstep .fl{font-size:10px;color:#9CA3AF;text-transform:uppercase;letter-spacing:.4px;margin-top:4px;}
+.farw{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#9CA3AF;font-size:12px;min-width:52px;}
+.farw b{color:#1A1A1A;font-size:12px;font-weight:800;}
+.loss{background:#FFF8F1;border-left:3px solid #F59E0B;border-radius:10px;padding:14px 16px;margin-top:10px;}
+.loss.ok{background:#F0FFF8;border-left-color:#34D186;}
+.loss ul{margin:6px 0 0 18px;}
+.loss li{font-size:13px;color:#374151;margin:0 0 5px;}
+</style></head><body>
+
+<div class="hero" style="background:linear-gradient(135deg,#0d2a1a 0%,#1a4d32 100%);">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+    <div style="background:rgba(52,209,134,.15);border:1px solid rgba(52,209,134,.25);border-radius:6px;padding:5px 11px;font-size:11px;font-weight:700;color:#2AAF6D;">⚡ Bolt Food Ukraine</div>
+    <div style="font-size:13px;color:rgba(255,255,255,.2);">×</div>
+    <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:5px 11px;font-size:11px;font-weight:700;color:#2A9C64;"> Євразія</div>
+    <span style="margin-left:auto;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);border-radius:4px;padding:3px 9px;font-size:10px;font-weight:700;color:#F59E0B;">ЗВЕДЕНИЙ ЗВІТ · МЕРЕЖА</span>
+  </div>
+  <div class="badge" style="background:#2A9C64;color:#1A1A1A;">23–29 листопада 2026</div>
+  <h1>Євразія — тотал мережі, 21 локацій</h1>
+  <p class="hero-sub">Активних локацій: 19/21 · 23–29 листопада 2026</p>
+  <div class="kpis">
+    <div class="kpi"><strong>2 160</strong>Доставлено <span style="color:#EF4444;font-size:10px;font-weight:700;">▼3.0%</span></div>
+    <div class="kpi"><strong>1 786 542&nbsp;₴</strong>Виручка <span style="color:#EF4444;font-size:10px;font-weight:700;">▼2.3%</span></div>
+    <div class="kpi"><strong>827&nbsp;₴</strong>AOV</div>
+    <div class="kpi"><strong style="color:#F59E0B;">4.66 ★</strong>Сер. рейтинг</div>
+    <div class="kpi"><strong>515</strong>Нових клієнтів <span style="color:#34D186;font-size:10px;font-weight:700;">▲11.5%</span></div>
+    <div class="kpi"><strong>1 801</strong>Активні користувачі <span style="color:#EF4444;font-size:10px;font-weight:700;">▼2.6%</span></div>
+  </div>
+</div>
+<div class="wrap">
+
+<div class="sec">
+  <div class="sec-t">📊 Мережа тотал — ключові показники, 23–29 листопада 2026</div>
+  <div class="sec-s">Порівняння з попереднім тижнем: 16–22 лист</div><div class="hr"></div>
+  <div class="g6" style="margin-bottom:14px;">
+    <div class="card"><div class="cl">Доставлено</div><div class="cv" style="color:#2A9C64;">2 160</div><div class="cd"><span style="color:#EF4444;font-size:10px;font-weight:700;">▼3.0%</span> vs пр. тиж.</div></div>
+    <div class="card"><div class="cl">Виручка ₴</div><div class="cv">1 786 542</div><div class="cd"><span style="color:#EF4444;font-size:10px;font-weight:700;">▼2.3%</span></div></div>
+    <div class="card"><div class="cl">AOV ₴</div><div class="cv">827</div></div>
+    <div class="card"><div class="cl">Bolt промо ₴</div><div class="cv" style="color:#2AAF6D;">124 828</div></div>
+    <div class="card"><div class="cl">Партнер промо ₴</div><div class="cv" style="color:#F59E0B;">90 975</div></div>
+    <div class="card"><div class="cl">Промо разом ₴</div><div class="cv">215 803</div></div>
+  </div>
+  <div class="g6">
+    <div class="card"><div class="cl">Bolt+ замовл.</div><div class="cv" style="color:#34D186;">533</div><div class="cd">25%</div></div>
+    <div class="card"><div class="cl">Промо замовл.</div><div class="cv">2 067</div><div class="cd">96%</div></div>
+    <div class="card"><div class="cl">Нових клієнтів</div><div class="cv" style="color:#7C3AED;">515</div><div class="cd"><span style="color:#34D186;font-size:10px;font-weight:700;">▲11.5%</span> vs пр. тиж.</div></div>
+    <div class="card"><div class="cl">Скасовано</div><div class="cv" style="color:#EF4444;">31</div></div>
+    <div class="card"><div class="cl">Bad orders</div><div class="cv" style="color:#EF4444;">45</div></div>
+    <div class="card"><div class="cl">Сер. доступність</div><div class="cv" style="color:#34D186;">97.4%</div></div>
+  </div>
+  
+  <div class="g4" style="margin-top:14px;">
+    <div class="card"><div class="cl">Унікальних клієнтів</div><div class="cv">1 801</div></div>
+    <div class="card"><div class="cl">Повторних клієнтів</div><div class="cv" style="color:#1565C0;">1 286</div></div>
+    <div class="card"><div class="cl">Конверсія показ → замовлення</div><div class="cv">2.1%</div></div>
+    <div class="card"><div class="cl">Покази</div><div class="cv">99 226</div></div>
+  </div>
+  
+  <div class="g4" style="margin-top:14px;">
+    <div class="card" style="border-left:3px solid #2A9C64;"><div class="cl">Витрати на платне просування</div>
+      <div class="cv" style="color:#2A9C64;">1 320</div>
+      <div class="cd">Sponsored Listing</div></div>
+    <div class="card"><div class="cl">Кліки</div><div class="cv">394</div></div>
+    <div class="card"><div class="cl">Атриб. замовлення</div><div class="cv">111</div></div>
+    <div class="card"><div class="cl">Sponsored Listing</div><div class="cv">2</div>
+      <div class="cd">активних локацій</div></div>
+  </div>
+  <div style="font-size:11px;color:#9CA3AF;margin-top:8px;">Витрата = ставка за день × кількість днів, коли оголошення було активне цього тижня. Показуємо лише якщо SL був.</div>
+  <div style="font-size:11px;color:#9CA3AF;margin-top:12px;">Промо-витрати: знижки та доставку фінансують Bolt і партнер окремо, «разом» — сума обох</div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">📈 WoW порівняння</div>
+  <div class="sec-s">Нові клієнти, конверсія показ → замовлення, рейтинг і активні користувачі vs попередній тиждень</div><div class="hr"></div>
+  <div class="g4">
+    <div class="card"><div class="cl">Нових клієнтів</div>
+      <div class="cv" style="color:#7C3AED;">462 → 515</div>
+      <div class="cd"><span style="color:#34D186;font-size:10px;font-weight:700;">▲11.5%</span> vs пр. тиж.</div></div>
+    <div class="card"><div class="cl">Конверсія показ → замовлення</div>
+      <div class="cv">2.5% → 2.1%</div>
+      <div class="cd"><span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.3 п.п.</span> vs пр. тиж.</div></div>
+    <div class="card"><div class="cl">Сер. рейтинг</div>
+      <div class="cv">4.64 ★ → 4.66 ★</div>
+      <div class="cd"><span style="color:#34D186;font-size:10px;font-weight:700;">▲0.02</span> vs пр. тиж.</div></div>
+    <div class="card"><div class="cl">Активні користувачі</div>
+      <div class="cv">1 850 → 1 801</div>
+      <div class="cd"><span style="color:#EF4444;font-size:10px;font-weight:700;">▼2.6%</span> vs пр. тиж.</div></div>
+  </div>
+</div>
+
+
+<div class="sec">
+  <div class="sec-t">Текстові відгуки</div>
+  <div class="sec-s">Усі коментарі клієнтів за тиждень, з назвою точки</div><div class="hr"></div>
+  <div style="font-size:12px;color:#9CA3AF;">Текстових відгуків немає</div>
+</div>
+
+
+<div class="sec">
+  <div class="sec-t">Воронка: де втрачаємо продажі</div>
+  <div class="sec-s">Сесії в додатку: покази в стрічці → відкриття картки → додавання в кошик → оформлення. Це не «скільки привезли», а на якому кроці клієнт відвалюється.</div><div class="hr"></div>
+  <div class="funnel"><div class="fstep"><div class="fv">99 226</div><div class="fl">Покази</div></div><div class="farw"><b>7.1%</b><span>від попереднього кроку</span></div><div class="fstep"><div class="fv">7 074</div><div class="fl">Відкриття картки</div></div><div class="farw"><b>42.5%</b><span>від попереднього кроку</span></div><div class="fstep"><div class="fv">3 008</div><div class="fl">Додано в кошик</div></div><div class="farw"><b>70.6%</b><span>від попереднього кроку</span></div><div class="fstep"><div class="fv">2 124</div><div class="fl">Оформлено</div></div></div>
+  <div class="loss"><div style="font-size:13px;font-weight:700;margin-bottom:4px;">Де мережа втрачає продажі</div><div style="font-size:12px;color:#6B7280;margin-bottom:6px;">Локації з найнижчою конверсією показ → замовлення. Відкрийте звіт точки, щоб побачити крок.</div><ul><li><a class="loclink" href="Євразія_Мангал_2026-11-23_29.html">Мангал</a> — Конверсія 0.3% · кошик → замовлення</li><li><a class="loclink" href="Євразія_Велика_Васильківська_2026-11-23_29.html">Велика Васильківська</a> — Конверсія 1.5% · стрічка → картка</li><li><a class="loclink" href="Євразія_Дмитрівська_2026-11-23_29.html">Дмитрівська</a> — Конверсія 1.6% · стрічка → картка</li><li><a class="loclink" href="Євразія_Експрес_2026-11-23_29.html">Експрес</a> — Конверсія 1.6% · без вузького місця</li><li><a class="loclink" href="Євразія_Рогнідинська_2026-11-23_29.html">Рогнідинська</a> — Конверсія 1.8% · стрічка → картка</li></ul></div>
+  <div style="font-size:11px;color:#9CA3AF;margin-top:8px;">Воронка в сесіях користувача, тому «оформлено» може трохи відрізнятись від «доставлено».</div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">📅 Денна динаміка мережі — 23–29 лист</div>
+  <div class="sec-s">Сума доставлених замовлень по всіх локаціях, по днях</div><div class="hr"></div>
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;"><div style="text-align:center;background:white;border-radius:8px;padding:8px 4px;border-top:3px solid #2A9C64;box-shadow:0 1px 4px rgba(0,0,0,.05);"><div style="font-size:9px;color:#9CA3AF;margin-bottom:2px;">Пн<br>23.11</div><div style="font-size:16px;font-weight:800;color:#2A9C64;">298</div><div class="pb"><div class="pf" style="width:88%;background:#2A9C64;"></div></div></div><div style="text-align:center;background:white;border-radius:8px;padding:8px 4px;border-top:3px solid #2A9C64;box-shadow:0 1px 4px rgba(0,0,0,.05);"><div style="font-size:9px;color:#9CA3AF;margin-bottom:2px;">Вт<br>24.11</div><div style="font-size:16px;font-weight:800;color:#2A9C64;">326</div><div class="pb"><div class="pf" style="width:96%;background:#2A9C64;"></div></div></div><div style="text-align:center;background:white;border-radius:8px;padding:8px 4px;border-top:3px solid #2A9C64;box-shadow:0 1px 4px rgba(0,0,0,.05);"><div style="font-size:9px;color:#9CA3AF;margin-bottom:2px;">Ср<br>25.11</div><div style="font-size:16px;font-weight:800;color:#2A9C64;">322</div><div class="pb"><div class="pf" style="width:95%;background:#2A9C64;"></div></div></div><div style="text-align:center;background:white;border-radius:8px;padding:8px 4px;border-top:3px solid #2A9C64;box-shadow:0 1px 4px rgba(0,0,0,.05);"><div style="font-size:9px;color:#9CA3AF;margin-bottom:2px;">Чт<br>26.11</div><div style="font-size:16px;font-weight:800;color:#2A9C64;">258</div><div class="pb"><div class="pf" style="width:76%;background:#2A9C64;"></div></div></div><div style="text-align:center;background:white;border-radius:8px;padding:8px 4px;border-top:3px solid #2A9C64;box-shadow:0 1px 4px rgba(0,0,0,.05);"><div style="font-size:9px;color:#9CA3AF;margin-bottom:2px;">Пт<br>27.11</div><div style="font-size:16px;font-weight:800;color:#2A9C64;">320</div><div class="pb"><div class="pf" style="width:94%;background:#2A9C64;"></div></div></div><div style="text-align:center;background:white;border-radius:8px;padding:8px 4px;border-top:3px solid #2A9C64;box-shadow:0 1px 4px rgba(0,0,0,.05);"><div style="font-size:9px;color:#9CA3AF;margin-bottom:2px;">Сб<br>28.11</div><div style="font-size:16px;font-weight:800;color:#2A9C64;">337</div><div class="pb"><div class="pf" style="width:100%;background:#2A9C64;"></div></div></div><div style="text-align:center;background:white;border-radius:8px;padding:8px 4px;border-top:3px solid #2A9C64;box-shadow:0 1px 4px rgba(0,0,0,.05);"><div style="font-size:9px;color:#9CA3AF;margin-bottom:2px;">Нд<br>29.11</div><div style="font-size:16px;font-weight:800;color:#2A9C64;">299</div><div class="pb"><div class="pf" style="width:88%;background:#2A9C64;"></div></div></div></div>
+</div>
+
+
+
+<div class="sec">
+  <div class="sec-t">📍 Локації мережі — 23–29 листопада 2026</div>
+  <div class="sec-s">Клікніть на назву локації, щоб відкрити її детальний тижневий звіт</div><div class="hr"></div>
+  <div style="overflow-x:auto;">
+  <table><thead><tr>
+    <th>Локація</th><th class="num">Доставлено</th><th class="num">Виручка ₴</th>
+    <th class="num">Рейтинг</th><th class="num">Промо ₴</th>
+    <th class="num">Нових клієнтів</th><th class="num">Активні користувачі</th>
+    <th class="num">Bolt+</th><th class="num">Доступність</th>
+    <th class="num">Конверсія</th><th>Вузьке місце</th><th class="num">Витрати на платне просування</th>
+  </tr></thead><tbody>
+    <tr><td><a class="loclink" href="Євразія_на_Нивках_2026-11-23_29.html">на Нивках</a><br><span style="font-size:10px;color:#9CA3AF;">ID 15939 · Київ</span></td><td class="num"><strong>228</strong> <span style="color:#EF4444;font-size:10px;font-weight:700;">▼14.0%</span></td><td class="num">214 594&nbsp;₴</td><td class="num"><span style="color:#34D186;font-weight:700;">4.74&nbsp;★</span></td><td class="num">25 865&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 15 239 · партнер 10 626</span></td><td class="num">51 <span style="color:#9CA3AF;font-size:10px;font-weight:700;">0%</span></td><td class="num">199 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼2.9%</span></td><td class="num">60</td><td class="num">96.1%</td><td class="num">2.6% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.5 п.п.</span></td><td>без вузького місця</td><td class="num">—</td></tr><tr><td><a class="loclink" href="Євразія_Вишневе_2026-11-23_29.html">Вишневе</a><br><span style="font-size:10px;color:#9CA3AF;">ID 52169 · Київ</span></td><td class="num"><strong>217</strong> <span style="color:#34D186;font-size:10px;font-weight:700;">▲38.2%</span></td><td class="num">181 560&nbsp;₴</td><td class="num"><span style="color:#34D186;font-weight:700;">4.84&nbsp;★</span></td><td class="num">23 573&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 14 108 · партнер 9 465</span></td><td class="num">48 <span style="color:#34D186;font-size:10px;font-weight:700;">▲65.5%</span></td><td class="num">171 <span style="color:#34D186;font-size:10px;font-weight:700;">▲35.7%</span></td><td class="num">44</td><td class="num">99.0%</td><td class="num">2.4% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.2 п.п.</span></td><td>без вузького місця</td><td class="num">—</td></tr><tr><td><a class="loclink" href="Євразія_Григоренка_2026-11-23_29.html">Григоренка</a><br><span style="font-size:10px;color:#9CA3AF;">ID 12188 · Київ</span></td><td class="num"><strong>194</strong> <span style="color:#34D186;font-size:10px;font-weight:700;">▲1.0%</span></td><td class="num">152 460&nbsp;₴</td><td class="num"><span style="color:#F59E0B;font-weight:700;">4.63&nbsp;★</span></td><td class="num">18 907&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 11 100 · партнер 7 807</span></td><td class="num">45 <span style="color:#34D186;font-size:10px;font-weight:700;">▲80.0%</span></td><td class="num">165 <span style="color:#34D186;font-size:10px;font-weight:700;">▲10.0%</span></td><td class="num">52</td><td class="num">97.4%</td><td class="num">2.6% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.4 п.п.</span></td><td>без вузького місця</td><td class="num">—</td></tr><tr><td><a class="loclink" href="Євразія_Смарт_Плаза_Оболонь_2026-11-23_29.html">Смарт Плаза Оболонь</a><br><span style="font-size:10px;color:#9CA3AF;">ID 13815 · Київ</span></td><td class="num"><strong>148</strong> <span style="color:#EF4444;font-size:10px;font-weight:700;">▼15.4%</span></td><td class="num">116 020&nbsp;₴</td><td class="num"><span style="color:#F59E0B;font-weight:700;">4.67&nbsp;★</span></td><td class="num">14 029&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 7 997 · партнер 6 032</span></td><td class="num">43 <span style="color:#34D186;font-size:10px;font-weight:700;">▲38.7%</span></td><td class="num">130 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼11.6%</span></td><td class="num">31</td><td class="num">98.6%</td><td class="num">2.5% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.9 п.п.</span></td><td>без вузького місця</td><td class="num">—</td></tr><tr><td><a class="loclink" href="Євразія_Рудницького_2026-11-23_29.html">Рудницького</a><br><span style="font-size:10px;color:#9CA3AF;">ID 12139 · Київ</span></td><td class="num"><strong>148</strong> <span style="color:#EF4444;font-size:10px;font-weight:700;">▼8.6%</span></td><td class="num">128 205&nbsp;₴</td><td class="num"><span style="color:#F59E0B;font-weight:700;">4.40&nbsp;★</span></td><td class="num">14 362&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 7 875 · партнер 6 487</span></td><td class="num">29 <span style="color:#34D186;font-size:10px;font-weight:700;">▲3.6%</span></td><td class="num">124 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼12.1%</span></td><td class="num">34</td><td class="num">97.3%</td><td class="num">2.3% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.4 п.п.</span></td><td>стрічка → картка</td><td class="num">—</td></tr><tr><td><a class="loclink" href="Євразія_Лесі_Українки_2026-11-23_29.html">Лесі Українки</a><br><span style="font-size:10px;color:#9CA3AF;">ID 11449 · Київ</span></td><td class="num"><strong>144</strong> <span style="color:#EF4444;font-size:10px;font-weight:700;">▼7.1%</span></td><td class="num">106 977&nbsp;₴</td><td class="num"><span style="color:#F59E0B;font-weight:700;">4.63&nbsp;★</span></td><td class="num">13 608&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 8 005 · партнер 5 603</span></td><td class="num">22 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼24.1%</span></td><td class="num">104 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼12.6%</span></td><td class="num">68</td><td class="num">99.8%</td><td class="num">2.8% <span style="color:#9CA3AF;font-size:10px;font-weight:700;">0 п.п.</span></td><td>стрічка → картка</td><td class="num">—</td></tr><tr><td><a class="loclink" href="Євразія_Велика_Васильківська_2026-11-23_29.html">Велика Васильківська</a><br><span style="font-size:10px;color:#9CA3AF;">ID 11222 · Київ</span></td><td class="num"><strong>133</strong> <span style="color:#34D186;font-size:10px;font-weight:700;">▲16.7%</span></td><td class="num">114 625&nbsp;₴</td><td class="num"><span style="color:#F59E0B;font-weight:700;">4.48&nbsp;★</span></td><td class="num">12 471&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 6 759 · партнер 5 712</span></td><td class="num">35 <span style="color:#34D186;font-size:10px;font-weight:700;">▲2.9%</span></td><td class="num">124 <span style="color:#34D186;font-size:10px;font-weight:700;">▲17.0%</span></td><td class="num">31</td><td class="num">99.8%</td><td class="num">1.5% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.1 п.п.</span></td><td>стрічка → картка</td><td class="num">660&nbsp;₴</td></tr><tr><td><a class="loclink" href="Євразія_Дмитрівська_2026-11-23_29.html">Дмитрівська</a><br><span style="font-size:10px;color:#9CA3AF;">ID 11216 · Київ</span></td><td class="num"><strong>129</strong> <span style="color:#34D186;font-size:10px;font-weight:700;">▲9.3%</span></td><td class="num">104 533&nbsp;₴</td><td class="num"><span style="color:#F59E0B;font-weight:700;">4.67&nbsp;★</span></td><td class="num">12 788&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 7 480 · партнер 5 308</span></td><td class="num">34 <span style="color:#34D186;font-size:10px;font-weight:700;">▲30.8%</span></td><td class="num">104 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼1.9%</span></td><td class="num">24</td><td class="num">98.6%</td><td class="num">1.6% <span style="color:#34D186;font-size:10px;font-weight:700;">▲0.1 п.п.</span></td><td>стрічка → картка</td><td class="num">—</td></tr><tr><td><a class="loclink" href="Євразія_Окіпної_2026-11-23_29.html">Окіпної</a><br><span style="font-size:10px;color:#9CA3AF;">ID 12195 · Київ</span></td><td class="num"><strong>119</strong> <span style="color:#EF4444;font-size:10px;font-weight:700;">▼17.4%</span></td><td class="num">104 512&nbsp;₴</td><td class="num"><span style="color:#F59E0B;font-weight:700;">4.64&nbsp;★</span></td><td class="num">13 087&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 7 694 · партнер 5 393</span></td><td class="num">25 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼10.7%</span></td><td class="num">102 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼18.4%</span></td><td class="num">40</td><td class="num">93.9%</td><td class="num">1.9% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.5 п.п.</span></td><td>стрічка → картка</td><td class="num">—</td></tr><tr><td><a class="loclink" href="Євразія_Червоної_Калини_5в_2026-11-23_29.html">Червоної Калини 5в</a><br><span style="font-size:10px;color:#9CA3AF;">ID 17533 · Київ</span></td><td class="num"><strong>111</strong> <span style="color:#34D186;font-size:10px;font-weight:700;">▲6.7%</span></td><td class="num">99 583&nbsp;₴</td><td class="num"><span style="color:#F59E0B;font-weight:700;">4.55&nbsp;★</span></td><td class="num">12 443&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 7 317 · партнер 5 126</span></td><td class="num">32 <span style="color:#34D186;font-size:10px;font-weight:700;">▲23.1%</span></td><td class="num">96 <span style="color:#34D186;font-size:10px;font-weight:700;">▲12.9%</span></td><td class="num">19</td><td class="num">95.6%</td><td class="num">2.3% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.2 п.п.</span></td><td>без вузького місця</td><td class="num">660&nbsp;₴</td></tr><tr><td><a class="loclink" href="Євразія_Межигірська_2026-11-23_29.html">Межигірська</a><br><span style="font-size:10px;color:#9CA3AF;">ID 11215 · Київ</span></td><td class="num"><strong>108</strong> <span style="color:#34D186;font-size:10px;font-weight:700;">▲16.1%</span></td><td class="num">79 958&nbsp;₴</td><td class="num"><span style="color:#F59E0B;font-weight:700;">4.44&nbsp;★</span></td><td class="num">9 900&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 5 911 · партнер 3 989</span></td><td class="num">26 <span style="color:#9CA3AF;font-size:10px;font-weight:700;">0%</span></td><td class="num">85 <span style="color:#34D186;font-size:10px;font-weight:700;">▲9.0%</span></td><td class="num">32</td><td class="num">99.9%</td><td class="num">2.7% <span style="color:#34D186;font-size:10px;font-weight:700;">▲0.4 п.п.</span></td><td>стрічка → картка</td><td class="num">—</td></tr><tr><td><a class="loclink" href="Євразія_Червоної_Калини_44а_2026-11-23_29.html">Червоної Калини, 44а</a><br><span style="font-size:10px;color:#9CA3AF;">ID 17530 · Київ</span></td><td class="num"><strong>98</strong> <span style="color:#EF4444;font-size:10px;font-weight:700;">▼15.5%</span></td><td class="num">82 096&nbsp;₴</td><td class="num"><span style="color:#34D186;font-weight:700;">4.74&nbsp;★</span></td><td class="num">9 025&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 5 131 · партнер 3 894</span></td><td class="num">17 <span style="color:#34D186;font-size:10px;font-weight:700;">▲21.4%</span></td><td class="num">76 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼17.4%</span></td><td class="num">18</td><td class="num">95.8%</td><td class="num">2.9% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.8 п.п.</span></td><td>без вузького місця</td><td class="num">—</td></tr><tr><td><a class="loclink" href="Євразія_Драгоманова_2026-11-23_29.html">Драгоманова</a><br><span style="font-size:10px;color:#9CA3AF;">ID 12210 · Київ</span></td><td class="num"><strong>88</strong> <span style="color:#EF4444;font-size:10px;font-weight:700;">▼11.1%</span></td><td class="num">70 979&nbsp;₴</td><td class="num"><span style="color:#F59E0B;font-weight:700;">4.50&nbsp;★</span></td><td class="num">7 792&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 4 291 · партнер 3 501</span></td><td class="num">15 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼6.2%</span></td><td class="num">68 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼10.5%</span></td><td class="num">22</td><td class="num">93.5%</td><td class="num">2.3% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.6 п.п.</span></td><td>без вузького місця</td><td class="num">—</td></tr><tr><td><a class="loclink" href="Євразія_Retroville_2026-11-23_29.html">Retroville</a><br><span style="font-size:10px;color:#9CA3AF;">ID 15600 · Київ</span></td><td class="num"><strong>75</strong> <span style="color:#EF4444;font-size:10px;font-weight:700;">▼12.8%</span></td><td class="num">55 181&nbsp;₴</td><td class="num"><span style="color:#34D186;font-weight:700;">4.77&nbsp;★</span></td><td class="num">6 456&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 3 418 · партнер 3 038</span></td><td class="num">18 <span style="color:#9CA3AF;font-size:10px;font-weight:700;">0%</span></td><td class="num">65 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼17.7%</span></td><td class="num">14</td><td class="num">95.5%</td><td class="num">2.1% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.7 п.п.</span></td><td>без вузького місця</td><td class="num">—</td></tr><tr><td><a class="loclink" href="Євразія_Рогнідинська_2026-11-23_29.html">Рогнідинська</a><br><span style="font-size:10px;color:#9CA3AF;">ID 11261 · Київ</span></td><td class="num"><strong>65</strong> <span style="color:#EF4444;font-size:10px;font-weight:700;">▼4.4%</span></td><td class="num">47 843&nbsp;₴</td><td class="num"><span style="color:#34D186;font-weight:700;">4.83&nbsp;★</span></td><td class="num">5 752&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 3 185 · партнер 2 567</span></td><td class="num">27 <span style="color:#34D186;font-size:10px;font-weight:700;">▲35.0%</span></td><td class="num">54 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼3.6%</span></td><td class="num">11</td><td class="num">98.4%</td><td class="num">1.8% <span style="color:#34D186;font-size:10px;font-weight:700;">▲0.1 п.п.</span></td><td>стрічка → картка</td><td class="num">—</td></tr><tr><td><a class="loclink" href="Євразія_Експрес_2026-11-23_29.html">Експрес</a><br><span style="font-size:10px;color:#9CA3AF;">ID 164807 · Київ</span></td><td class="num"><strong>63</strong> <span style="color:#EF4444;font-size:10px;font-weight:700;">▼10.0%</span></td><td class="num">52 535&nbsp;₴</td><td class="num"><span style="color:#F59E0B;font-weight:700;">4.67&nbsp;★</span></td><td class="num">6 224&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 3 803 · партнер 2 421</span></td><td class="num">16 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼38.5%</span></td><td class="num">52 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼14.8%</span></td><td class="num">17</td><td class="num">98.1%</td><td class="num">1.6% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.4 п.п.</span></td><td>без вузького місця</td><td class="num">—</td></tr><tr><td><a class="loclink" href="Євразія_вул_Університетська_2026-11-23_29.html">вул. Університетська</a><br><span style="font-size:10px;color:#9CA3AF;">ID 122290 · Ірпінь</span></td><td class="num"><strong>52</strong> <span style="color:#EF4444;font-size:10px;font-weight:700;">▼1.9%</span></td><td class="num">37 400&nbsp;₴</td><td class="num"><span style="color:#F59E0B;font-weight:700;">4.67&nbsp;★</span></td><td class="num">4 636&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 2 584 · партнер 2 052</span></td><td class="num">16 <span style="color:#9CA3AF;font-size:10px;font-weight:700;">0%</span></td><td class="num">45 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼8.2%</span></td><td class="num">6</td><td class="num">98.5%</td><td class="num">1.8% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.8 п.п.</span></td><td>без вузького місця</td><td class="num">—</td></tr><tr><td><a class="loclink" href="Євразія_ТРЦ_Республіка_2026-11-23_29.html">ТРЦ Республіка</a><br><span style="font-size:10px;color:#9CA3AF;">ID 77989 · Київ</span></td><td class="num"><strong>29</strong> <span style="color:#EF4444;font-size:10px;font-weight:700;">▼25.6%</span></td><td class="num">27 429&nbsp;₴</td><td class="num"><span style="color:#34D186;font-weight:700;">4.75&nbsp;★</span></td><td class="num">3 602&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 2 187 · партнер 1 415</span></td><td class="num">11 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼15.4%</span></td><td class="num">26 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼21.2%</span></td><td class="num">5</td><td class="num">99.3%</td><td class="num">1.9% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.7 п.п.</span></td><td>без вузького місця</td><td class="num">—</td></tr><tr><td><a class="loclink" href="Євразія_Мангал_2026-11-23_29.html">Мангал</a><br><span style="font-size:10px;color:#9CA3AF;">ID 73739 · Київ</span></td><td class="num"><strong>11</strong> <span style="color:#EF4444;font-size:10px;font-weight:700;">▼35.3%</span></td><td class="num">10 052&nbsp;₴</td><td class="num"><span style="color:#34D186;font-weight:700;">5.00&nbsp;★</span></td><td class="num">1 283&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 744 · партнер 539</span></td><td class="num">5 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼16.7%</span></td><td class="num">11 <span style="color:#EF4444;font-size:10px;font-weight:700;">▼31.2%</span></td><td class="num">5</td><td class="num">95.7%</td><td class="num">0.3% <span style="color:#EF4444;font-size:10px;font-weight:700;">▼0.4 п.п.</span></td><td>кошик → замовлення</td><td class="num">—</td></tr><tr><td><a class="loclink" href="Євразія_Яр_Вал_2026-11-23_29.html">Яр Вал</a><span class="b bo" style="margin-left:6px;">онбордінг</span><br><span style="font-size:10px;color:#9CA3AF;">ID 11464 · Київ</span></td><td class="num"><strong>0</strong> </td><td class="num">0&nbsp;₴</td><td class="num"><span style="color:#9CA3AF;font-weight:700;">—</span></td><td class="num">0&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 0 · партнер 0</span></td><td class="num">0 </td><td class="num">0 </td><td class="num">0</td><td class="num">—%</td><td class="num">— </td><td>доступність</td><td class="num">—</td></tr><tr><td><a class="loclink" href="Євразія_Миколайчука_2026-11-23_29.html">Миколайчука</a><span class="b bo" style="margin-left:6px;">онбордінг</span><br><span style="font-size:10px;color:#9CA3AF;">ID 69666 · Київ</span></td><td class="num"><strong>0</strong> </td><td class="num">0&nbsp;₴</td><td class="num"><span style="color:#9CA3AF;font-weight:700;">—</span></td><td class="num">0&nbsp;₴<br><span style="font-size:9px;color:#9CA3AF;">Bolt 0 · партнер 0</span></td><td class="num">0 </td><td class="num">0 </td><td class="num">0</td><td class="num">—%</td><td class="num">— </td><td>доступність</td><td class="num">—</td></tr>
+  </tbody></table>
+  </div>
+</div>
+
+</div>
+<div class="footer">Bolt Food Ukraine × Євразія · Зведений звіт по мережі · 23–29 листопада 2026 · Конфіденційно</div>
+</body></html>
